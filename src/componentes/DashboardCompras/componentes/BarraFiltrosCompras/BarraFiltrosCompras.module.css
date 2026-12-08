@@ -1,0 +1,260 @@
+.barraContainer {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.barraHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding-bottom: 8px;
+}
+
+.headerTitleWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.headerIcon {
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+}
+
+.headerTitulo {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  letter-spacing: 0.2px;
+}
+
+.badgeEtapa {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btnLimpar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnLimpar:hover {
+  background: var(--cor-fundo-sutil);
+  color: var(--cor-erro);
+  border-color: var(--cor-erro);
+}
+
+.filtrosLinha {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.grupoFiltro {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.labelFiltro {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  white-space: nowrap;
+}
+
+.botoesGrupo {
+  display: inline-flex;
+  align-items: center;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.btnFiltro {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnFiltro:hover {
+  color: var(--cor-texto-principal);
+  background: var(--cor-fundo-sutil);
+}
+
+.btnFiltroAtivo {
+  background: var(--cor-destaque) !important;
+  color: var(--cor-texto-inverso) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.btnDiretoriaAtivo {
+  background: #7c3aed !important;
+  color: #ffffff !important;
+}
+
+.btnAlmoxAtivo {
+  background: #0284c7 !important;
+  color: #ffffff !important;
+}
+
+.btnCanceladasAtivo {
+  background: var(--cor-erro) !important;
+  color: #ffffff !important;
+}
+
+.btnAtivasAtivo {
+  background: #10b981 !important;
+  color: #ffffff !important;
+}
+
+.btnSemanaDestaque {
+  position: relative;
+}
+
+.btnSemanaAtivo {
+  background: var(--cor-destaque) !important;
+  color: var(--cor-texto-inverso) !important;
+}
+
+.badgeContador {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.15);
+  min-width: 16px;
+  text-align: center;
+  display: inline-block;
+}
+
+.btnFiltro:not(.btnFiltroAtivo) .badgeContador {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+/* Seletor Manual Compacto estilo Cápsula */
+.seletorDatasManual {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 2px 6px;
+  height: 28px;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.seletorDatasAtivo {
+  border-color: var(--cor-destaque);
+  background: var(--cor-fundo-cartao);
+  box-shadow: 0 0 0 1px var(--cor-destaque);
+}
+
+.iconeCalendarioManual {
+  color: var(--cor-texto-secundario);
+  flex-shrink: 0;
+}
+
+.inputData {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-principal);
+  padding: 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  outline: none;
+  width: 96px;
+  font-family: inherit;
+  line-height: 1;
+}
+
+.inputData::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+  padding: 0;
+  margin: 0;
+  transition: opacity 0.2s ease;
+}
+
+.inputData::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+
+.separadorDatas {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+  user-select: none;
+}
+
+.btnLimparData {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 2px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.btnLimparData:hover {
+  color: var(--cor-erro);
+  background: var(--cor-fundo-sutil);
+}
+
+@media (max-width: 900px) {
+  .filtrosLinha {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .botoesGrupo {
+    flex-wrap: wrap;
+  }
+}

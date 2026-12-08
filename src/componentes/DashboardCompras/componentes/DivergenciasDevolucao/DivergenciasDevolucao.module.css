@@ -1,0 +1,230 @@
+.container {
+  padding: 12px 0;
+  width: 100%;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconHighlight {
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.headerTitle h2 {
+  margin: 0 0 2px 0;
+  font-size: 1.25rem;
+  color: var(--cor-texto-principal);
+}
+
+.headerTitle p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--cor-texto-secundario);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 20px;
+  background: var(--cor-fundo-cartao);
+  border: 1px dashed var(--cor-borda-cartao);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.empty h3 {
+  margin: 12px 0 6px 0;
+  font-size: 1rem;
+  color: var(--cor-texto-principal);
+}
+
+.empty p {
+  color: var(--cor-texto-secundario);
+  font-size: 0.82rem;
+  margin: 0;
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.card.expanded {
+  border-color: #ef4444;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.1);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: var(--cor-fundo-cartao);
+}
+
+.cardHeader:hover {
+  background: var(--cor-fundo-secundario);
+}
+
+.cardInfo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.idBox {
+  display: flex;
+  flex-direction: column;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #fef2f2;
+}
+
+.idBox .label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: #ef4444;
+  font-weight: 600;
+}
+
+.idBox .value {
+  font-family: monospace;
+  font-weight: bold;
+  font-size: 0.88rem;
+  color: #b91c1c;
+}
+
+.detalhe {
+  display: flex;
+  flex-direction: column;
+}
+
+.detalhe .label {
+  font-size: 0.68rem;
+  color: var(--cor-texto-secundario);
+  margin-bottom: 2px;
+}
+
+.detalhe .value {
+  font-size: 0.85rem;
+  color: var(--cor-texto-principal);
+  font-weight: 500;
+}
+
+.cardBody {
+  border-top: 1px solid var(--cor-borda-cartao);
+  background: #f8fafc;
+}
+
+.resolucaoPanel {
+  background: #fff;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 10px;
+  border: 1px solid #e2e8f0;
+}
+
+.btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.2s;
+  border: none;
+}
+
+.btnPrimary {
+  background: #ef4444;
+  color: white;
+}
+.btnPrimary:hover {
+  background: #dc2626;
+}
+
+.btnSecondary {
+  background: var(--cor-fundo-secundario, #f1f5f9);
+  color: var(--cor-texto-principal, #475569);
+  border: 1px solid var(--cor-borda-cartao, #cbd5e1);
+}
+.btnSecondary:hover {
+  background: var(--cor-fundo-sutil, #e2e8f0);
+}
+
+.tabsContainer {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding-bottom: 8px;
+}
+
+.tabBtn {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 4px 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.tabBtn:hover {
+  background: var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+}
+
+.tabBtnAtivo {
+  background: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+}
+
+.badgeContador {
+  background: rgba(0, 0, 0, 0.12);
+  padding: 1px 6px;
+  border-radius: 10px;
+  font-size: 0.7rem;
+}

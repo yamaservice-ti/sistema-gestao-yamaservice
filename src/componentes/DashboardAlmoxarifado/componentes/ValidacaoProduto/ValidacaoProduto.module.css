@@ -1,0 +1,317 @@
+.container {
+  padding: 1rem 1.25rem;
+  width: 100%;
+  margin: 0 auto;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding-bottom: 0.5rem;
+}
+
+.icon-highlight {
+  color: var(--cor-destaque);
+  background: rgba(249, 115, 22, 0.12);
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--cor-texto-principal);
+}
+
+.header p {
+  margin: 2px 0 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 0.78rem;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 4px 12px;
+  border: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-secundario);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s;
+}
+
+.tab:hover {
+  background: var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+}
+
+.tab.active {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border-color: var(--cor-destaque);
+}
+
+.list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: all 0.2s;
+}
+
+.card:hover {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 2px 8px var(--cor-fundo-sutil-forte);
+}
+
+.card.vencido {
+  border-left: 3px solid var(--cor-erro);
+}
+
+.card.proximo {
+  border-left: 3px solid #f59e0b;
+}
+
+.card.no-prazo {
+  border-left: 3px solid var(--cor-sucesso);
+}
+
+.info-box {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.prod-title {
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge-codigo {
+  background-color: var(--cor-fundo-sutil-forte);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.detalhes {
+  display: flex;
+  gap: 16px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.75rem;
+}
+
+.detalhes span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.validade-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.data-vencida {
+  color: var(--cor-erro);
+  font-weight: 700;
+  font-size: 0.75rem;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  padding: 2px 8px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.data-proxima {
+  color: #f59e0b;
+  font-weight: 700;
+  font-size: 0.75rem;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 2px 8px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.data-ok {
+  color: var(--cor-sucesso);
+  font-weight: 700;
+  font-size: 0.75rem;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 2px 8px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.btn-descarte {
+  background: transparent;
+  border: 1px solid var(--cor-erro);
+  color: var(--cor-erro);
+  padding: 2px 8px;
+  height: 26px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s;
+}
+
+.btn-descarte:hover {
+  background: var(--cor-erro);
+  color: var(--cor-texto-inverso);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.8rem;
+  background: var(--cor-fundo-cartao);
+  border-radius: 8px;
+  border: 1px dashed var(--cor-borda-cartao);
+}
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease-out;
+}
+
+.modal-content {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 16px 20px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 420px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+}
+
+.form-group label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--cor-texto-secundario);
+}
+
+.input {
+  padding: 4px 10px;
+  height: 32px;
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  color: var(--cor-texto-principal);
+  font-size: 0.82rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.input:focus {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.15);
+}
+
+.btn-salvar, .btn-cancelar {
+  flex: 1;
+  padding: 4px 12px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-salvar {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+}
+
+.btn-cancelar {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.btn-salvar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-salvar:hover:not(:disabled) {
+  opacity: 0.9;
+}

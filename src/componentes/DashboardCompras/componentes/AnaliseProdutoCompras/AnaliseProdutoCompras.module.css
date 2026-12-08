@@ -1,0 +1,1083 @@
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+
+.modalContent {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 1340px;
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  color: var(--cor-texto-principal);
+}
+
+/* Header */
+.modalHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 22px;
+  background-color: var(--cor-fundo-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.headerIconBox {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background-color: rgba(255, 107, 0, 0.14);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headerTitleGroup h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.reqBadge {
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+}
+
+.headerMetaList {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+}
+
+.headerMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.headerMetaItem strong {
+  color: var(--cor-texto-principal);
+}
+
+.btnClose {
+  background-color: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.btnClose:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+  border-color: var(--cor-erro);
+  color: var(--cor-erro);
+}
+
+/* Abas */
+.tabsBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 22px;
+  background-color: var(--cor-fundo-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  overflow-x: auto;
+}
+
+.tabBtn {
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--cor-texto-secundario);
+  padding: 11px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.tabBtn:hover {
+  color: var(--cor-texto-principal);
+  background-color: var(--cor-fundo-sutil);
+}
+
+.tabBtnActive {
+  color: var(--cor-destaque);
+  border-bottom-color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+.tabBadge {
+  font-size: 0.71rem;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+}
+
+/* Corpo do Modal */
+.modalBody {
+  padding: 16px 22px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Faixa Compacta de KPIs em 1 Linha (Aba Decisão Rápida) */
+.compactKpiStrip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.compactKpiItem {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 9px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.compactKpiLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--cor-texto-secundario);
+}
+
+.compactKpiMain {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.compactKpiValue {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.compactKpiSub {
+  font-size: 0.73rem;
+  color: var(--cor-texto-secundario);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* KPIs Grid (Aba Gráficos Globais) */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+}
+
+.kpiCard {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 13px 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.kpiCardSuccess {
+  border-left: 4px solid var(--cor-sucesso);
+}
+
+.kpiCardHighlight {
+  border-left: 4px solid var(--cor-destaque);
+}
+
+.kpiCardInfo {
+  border-left: 4px solid #3b82f6;
+}
+
+.kpiCardEconomy {
+  border-left: 4px solid #10b981;
+}
+
+.kpiHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--cor-texto-secundario);
+}
+
+.kpiValue {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.kpiValueSuccess {
+  color: var(--cor-sucesso);
+}
+
+.kpiValueHighlight {
+  color: var(--cor-destaque);
+}
+
+.kpiSub {
+  font-size: 0.77rem;
+  color: var(--cor-texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+/* Seções e Gráficos */
+.sectionCard {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.chartLegend {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 0.75rem;
+  color: var(--cor-texto-secundario);
+  flex-wrap: wrap;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.chartBox {
+  width: 100%;
+  height: 300px;
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 12px 8px 4px 0;
+}
+
+/* Tooltip Customizado */
+.customTooltip {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 10px 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  font-size: 0.78rem;
+  color: var(--cor-texto-principal);
+  min-width: 190px;
+}
+
+.tooltipTitle {
+  font-weight: 700;
+  margin-bottom: 6px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-destaque);
+}
+
+.tooltipRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 4px;
+  color: var(--cor-texto-secundario);
+}
+
+.tooltipRow strong {
+  color: var(--cor-texto-principal);
+}
+
+/* Tabelas (Aba Gráficos Globais) - Corrigidas contra corte na 1ª coluna */
+.tableWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  background-color: var(--cor-fundo-cartao);
+}
+
+.dataTable {
+  width: 100%;
+  min-width: 1080px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.81rem;
+}
+
+.dataTable th {
+  background-color: var(--cor-fundo-secundario);
+  color: var(--cor-texto-secundario);
+  font-weight: 700;
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  white-space: nowrap;
+}
+
+.dataTable th:first-child,
+.dataTable td:first-child {
+  padding-left: 16px;
+  min-width: 210px;
+}
+
+.dataTable th:last-child,
+.dataTable td:last-child {
+  padding-right: 16px;
+}
+
+.dataTable td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  vertical-align: middle;
+}
+
+.dataTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dataTable tbody tr:hover {
+  background-color: var(--cor-fundo-sutil);
+}
+
+.rowBest {
+  background-color: rgba(16, 185, 129, 0.06);
+}
+
+/* Barra de Busca e Filtro Rápido */
+.pecasFilterBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 9px;
+  padding: 9px 12px;
+}
+
+.searchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 7px;
+  padding: 6px 11px;
+  flex: 1.5;
+  min-width: 260px;
+}
+
+.searchBox input {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-principal);
+  font-size: 0.82rem;
+  width: 100%;
+  outline: none;
+}
+
+.pecasSelectGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 220px;
+  max-width: 400px;
+}
+
+.selectInput {
+  flex: 1;
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  border-radius: 7px;
+  padding: 6px 10px;
+  font-size: 0.81rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.selectInput:focus {
+  border-color: var(--cor-destaque);
+}
+
+/* Card de Cada Peça (Decisão Rápida) */
+.itemCard {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.itemHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.itemTitleBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 260px;
+}
+
+.itemCodeRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.codeBadge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background-color: rgba(255, 107, 0, 0.14);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+}
+
+.qtdBadge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+}
+
+.refHistBadge {
+  font-size: 0.73rem;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background-color: rgba(59, 130, 246, 0.12);
+  border: 1px solid rgba(59, 130, 246, 0.3);
+  color: #60a5fa;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.itemName {
+  margin: 2px 0 0 0;
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.itemStatsRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.statPill {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 6px 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.statPillLabel {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--cor-texto-secundario);
+  font-weight: 700;
+}
+
+.statPillValue {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+/* Lista de Fornecedores em Grid dentro do Card da Peça (Zero Scroll Horizontal) */
+.offersList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.offerRowCard {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-left: 4px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 11px 14px;
+  display: grid;
+  grid-template-columns: 1.15fr 1.35fr 1.2fr 1.25fr;
+  gap: 14px;
+  align-items: center;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.offerRowCard:hover {
+  background-color: var(--cor-fundo-sutil);
+}
+
+.offerRowBest {
+  border-left-color: #10b981;
+  background-color: rgba(16, 185, 129, 0.04);
+}
+
+.offerRowTie {
+  border-left-color: #10b981;
+  background-color: rgba(16, 185, 129, 0.03);
+}
+
+.offerRowMid {
+  border-left-color: #f59e0b;
+}
+
+.offerRowWorst {
+  border-left-color: #ef4444;
+  background-color: rgba(239, 68, 68, 0.03);
+}
+
+/* Coluna 1: Fornecedor e Origem */
+.offerColSupplier {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.supplierTitleRow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.rankCircle {
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  flex-shrink: 0;
+}
+
+.supplierNameText {
+  font-size: 0.87rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.supplierBadgesRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.supplierCnpjText {
+  font-size: 0.71rem;
+  color: var(--cor-texto-secundario);
+}
+
+/* Coluna 2: Produto Ofertado (Marca + Descrição Original do PDF) */
+.offerColProduct {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.brandLine {
+  font-size: 0.79rem;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.pdfDescDiffBox {
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  border-radius: 6px;
+  padding: 5px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pdfDescDiffTag {
+  font-size: 0.67rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: #fbbf24;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pdfDescText {
+  font-size: 0.76rem;
+  color: var(--cor-texto-principal);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.pdfDescSameBox {
+  font-size: 0.74rem;
+  color: var(--cor-texto-secundario);
+  word-break: break-word;
+}
+
+.codFornBadge {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.taxBadgeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.1);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  border-radius: 4px;
+  padding: 1px 6px;
+}
+
+.priceBreakdownSub {
+  font-size: 0.7rem;
+  color: var(--cor-texto-secundario);
+  text-align: right;
+}
+
+/* Coluna 3: Embalagem, Condições e Entrega */
+.offerColConditions {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.77rem;
+  min-width: 0;
+}
+
+.packConversionBox {
+  background-color: rgba(255, 107, 0, 0.09);
+  border: 1px solid rgba(255, 107, 0, 0.28);
+  border-radius: 5px;
+  padding: 3px 7px;
+  font-size: 0.74rem;
+  color: var(--cor-texto-principal);
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.condMetaRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: var(--cor-texto-secundario);
+}
+
+.condMetaRow strong {
+  color: var(--cor-texto-principal);
+}
+
+/* Coluna 4: Preço Equivalente, Barra Visual e Subtotal */
+.offerColPricing {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.priceMainRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.unitEquivPrice {
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.unitEquivUnit {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+}
+
+.subtotalPrice {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.priceBarTrack {
+  width: 100%;
+  height: 7px;
+  background-color: var(--cor-fundo-secundario);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.priceBarFill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+
+.priceCompareFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+}
+
+/* Badges de Origem e Status */
+.badgeOrigemPdf {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: rgba(168, 85, 247, 0.14);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: #c084fc;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badgeOrigemPortal {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: rgba(59, 130, 246, 0.14);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  color: #60a5fa;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badgeOrigemPlanilha {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badgeBestPrice {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: var(--cor-sucesso);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badgeTiePrice {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: rgba(16, 185, 129, 0.13);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #34d399;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badgeMidPrice {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: rgba(245, 158, 11, 0.14);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #fbbf24;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badgeHighPrice {
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: rgba(239, 68, 68, 0.14);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--cor-erro);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badgeParcial {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background-color: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Aba 3: Propostas Originais (PDF/Texto) */
+.propostasGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 16px;
+}
+
+.propostaCard {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.propostaHeader {
+  padding: 12px 16px;
+  background-color: var(--cor-fundo-cartao);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.propostaTitle {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnCopy {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.btnCopy:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.propostaPre {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.77rem;
+  line-height: 1.5;
+  color: var(--cor-texto-principal);
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.emptyState {
+  padding: 36px 20px;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+  background-color: var(--cor-fundo-secundario);
+  border: 1px dashed var(--cor-borda-cartao);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .compactKpiStrip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .offerRowCard {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .modalHeader {
+    padding: 12px 14px;
+  }
+
+  .modalBody {
+    padding: 12px 14px;
+  }
+
+  .compactKpiStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .offerRowCard {
+    grid-template-columns: 1fr;
+  }
+
+  .propostasGrid {
+    grid-template-columns: 1fr;
+  }
+}

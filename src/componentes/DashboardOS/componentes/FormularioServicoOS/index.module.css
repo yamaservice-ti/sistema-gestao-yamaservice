@@ -1,0 +1,1639 @@
+/* ==========================================================================
+   Formulário de Fechamento / Apontamento de Serviço O.S. (CSS Module)
+   100% Compatível com Modo Escuro e Modo Claro via Variáveis CSS
+   ========================================================================== */
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  animation: fadeInOverlay 0.25s ease-out;
+}
+
+@keyframes fadeInOverlay {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.modalCard {
+  background-color: var(--cor-fundo-cartao);
+  border-radius: 16px;
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 24px;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.3), 0 0 15px rgba(255, 107, 0, 0.05);
+  width: 98%;
+  max-width: 1400px;
+  max-height: 95vh;
+  overflow-y: auto;
+  position: relative;
+  margin: 0;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Custom Scrollbar */
+.modalCard::-webkit-scrollbar {
+  width: 8px;
+}
+
+.modalCard::-webkit-scrollbar-track {
+  background: var(--cor-fundo-principal);
+  border-radius: 4px;
+}
+
+.modalCard::-webkit-scrollbar-thumb {
+  background: var(--cor-borda-cartao);
+  border-radius: 4px;
+}
+
+.modalCard::-webkit-scrollbar-thumb:hover {
+  background: var(--cor-destaque);
+}
+
+.closeButton {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--cor-texto-secundario);
+  transition: all 0.2s ease;
+}
+
+.closeButton:hover {
+  background-color: var(--cor-erro);
+  color: #ffffff;
+  border-color: var(--cor-erro);
+  transform: rotate(90deg);
+}
+
+.cardTitle {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  letter-spacing: -0.01em;
+}
+
+.logoIcon {
+  color: var(--cor-destaque);
+  background: var(--cor-fundo-sutil-forte);
+  padding: 6px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card de Resumo da OS */
+.summaryGrid {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+}
+
+.summaryGrid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.summaryGrid strong {
+  color: var(--cor-texto-secundario);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 700;
+}
+
+.summaryItemValue {
+  color: var(--cor-texto-principal);
+  font-weight: 700;
+  font-size: 0.84rem;
+  background-color: var(--cor-fundo-cartao);
+  padding: 6px 10px;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  width: 100%;
+  text-transform: none;
+  box-sizing: border-box;
+}
+
+.summaryDesc {
+  grid-column: 1 / -1;
+  border-top: 1px dashed var(--cor-borda-cartao);
+  padding-top: 10px;
+  margin-top: 4px;
+}
+
+.summaryDesc strong {
+  margin-bottom: 4px;
+}
+
+.summaryDesc .summaryItemValue {
+  width: 100%;
+  min-height: 44px;
+  line-height: 1.4;
+}
+
+/* Card Saldo de Peças Liberadas */
+.saldoCard {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 10px 12px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  color: var(--cor-texto-principal);
+}
+
+.saldoTitle {
+  margin: 0 0 8px 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-sucesso);
+}
+
+.saldoList {
+  display: grid;
+  gap: 6px;
+}
+
+.saldoItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  background-color: var(--cor-fundo-cartao);
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.badgeCompleto {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--cor-sucesso);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.badgePendente {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+/* Seções e Cabeçalhos */
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  margin-bottom: 10px;
+}
+
+.sectionHeader h3 {
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+}
+
+.sectionHeaderIcon {
+  display: inline;
+  margin-right: 6px;
+  color: var(--cor-destaque);
+}
+
+/* Form Layout */
+.formGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.formGroupFull {
+  width: 100%;
+}
+
+.label {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda-cartao);
+  background-color: var(--cor-fundo-principal);
+  color: var(--cor-texto-principal);
+  font-size: 0.75rem;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+  box-sizing: border-box;
+  text-transform: none;
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.2);
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 40px;
+  font-family: inherit;
+}
+
+/* ========================================================= */
+/* Cards do Diário de Bordo / Turnos                         */
+/* ========================================================= */
+.turnoCard {
+  background-color: var(--cor-fundo-secundario);
+  border-radius: 14px;
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.2s ease;
+  margin-bottom: 14px;
+}
+
+.turnoCardSavedContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.turnoHeaderSavedModern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.turnoHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badgeDiaNumero {
+  background: rgba(255, 107, 0, 0.12);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  color: var(--cor-destaque);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badgeHorarioModern {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #10b981;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badgeHorasDestaque {
+  color: var(--cor-destaque);
+  font-weight: 800;
+}
+
+.btnEditarTurnoModern {
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.btnEditarTurnoModern:hover {
+  background-color: var(--cor-fundo-cartao);
+  color: var(--cor-destaque);
+  border-color: var(--cor-destaque);
+}
+
+.boxDescricaoServico {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.boxDescricaoHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.textoDescricaoServico {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--cor-texto-principal);
+  font-weight: 500;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.gridEquipeVeiculos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 10px;
+}
+
+.blocoSubCard {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.blocoSubCardHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 8px;
+}
+
+.itemVazio {
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+  font-style: italic;
+  padding: 4px 0;
+}
+
+.listaMembrosModern {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pillsMembro {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 6px 10px;
+}
+
+.membroInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.membroAvatarIcon {
+  color: var(--cor-destaque);
+}
+
+.membroNome {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.membroHoras {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  background-color: rgba(255, 107, 0, 0.1);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.listaVeiculosModern {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.pillsVeiculo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 6px 10px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.veiculoPlaca {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.veiculoKmInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.76rem;
+  color: var(--cor-texto-secundario);
+}
+
+.veiculoKmTotal {
+  color: #10b981;
+  background-color: rgba(16, 185, 129, 0.1);
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.listaPecasModern {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cardPecaModern {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 7px 10px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pecaLeft {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+}
+
+.pecaQtd {
+  font-weight: 800;
+  color: var(--cor-destaque);
+  background-color: rgba(255, 107, 0, 0.1);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.badgeOrigemExterna {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: #f59e0b;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.badgeOrigemEstoque {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  color: #3b82f6;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.pecaDescricao {
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.pecaValor {
+  font-size: 0.78rem;
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+.pecaFotoArea {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.miniaturaFotoNota {
+  width: 30px;
+  height: 30px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda-cartao);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.miniaturaFotoNota:hover {
+  transform: scale(1.15);
+}
+
+.btnVerNotaModal {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s;
+}
+
+.btnVerNotaModal:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.turnoHeaderEdit {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--cor-fundo-cartao);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--cor-borda-cartao);
+  margin-bottom: 10px;
+}
+
+.periodoCard {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cor-fundo-cartao);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.periodoTag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+  white-space: nowrap;
+}
+
+.campoHora {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.campoHora label {
+  font-size: 0.65rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.campoHora input {
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda-cartao);
+  background-color: var(--cor-fundo-principal);
+  color: var(--cor-texto-principal);
+  font-weight: 600;
+}
+
+.subSectionBox {
+  background-color: var(--cor-fundo-cartao);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda-cartao);
+  margin-top: 12px;
+}
+
+.subSectionBoxReadonly {
+  padding: 0;
+  margin-top: 12px;
+}
+
+/* Badges de Função da Equipe */
+.funcaoBadgeExecutor {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  background-color: rgba(37, 99, 235, 0.15);
+  color: #3b82f6;
+  border: 1px solid rgba(37, 99, 235, 0.3);
+}
+
+.funcaoBadgeSubstituto {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  background-color: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+.funcaoBadgeAjudante {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  background-color: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+/* Card Período Calculado */
+.periodoCalculadoCard {
+  background-color: var(--cor-fundo-secundario);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  border: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+}
+
+/* Card de Manutenção da Frota */
+.veiculoManutencaoContainer {
+  margin-bottom: 16px;
+  background-color: rgba(14, 165, 233, 0.08);
+  border: 1px solid rgba(14, 165, 233, 0.25);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.veiculoManutencaoHeader {
+  border-bottom: 1px solid rgba(14, 165, 233, 0.2);
+  background-color: rgba(14, 165, 233, 0.12);
+  padding: 8px 12px;
+}
+
+.veiculoManutencaoTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: #0284c7;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .veiculoManutencaoTitle {
+  color: #38bdf8;
+}
+
+.veiculoManutencaoBody {
+  padding: 12px;
+}
+
+.labelVeiculoManutencao {
+  color: var(--cor-texto-principal);
+  font-weight: 700;
+}
+
+.inputVeiculoManutencao {
+  border-color: rgba(14, 165, 233, 0.4);
+  background-color: var(--cor-fundo-cartao);
+  font-weight: 700;
+}
+
+.avisoContainer {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: var(--cor-fundo-cartao);
+  border-radius: 8px;
+  border: 1px dashed rgba(14, 165, 233, 0.4);
+}
+
+.avisoTitle {
+  margin: 0 0 4px 0;
+  font-size: 0.85rem;
+  color: #0284c7;
+  font-weight: 700;
+}
+
+[data-theme="dark"] .avisoTitle {
+  color: #38bdf8;
+}
+
+.avisoText {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+}
+
+/* Card Devolução de Peças */
+.devolucaoCard {
+  background-color: rgba(249, 115, 22, 0.08);
+  padding: 16px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(249, 115, 22, 0.25);
+  color: var(--cor-texto-principal);
+}
+
+.devolucaoTitle {
+  margin: 0 0 6px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+.devolucaoSubtitle {
+  margin: 0 0 12px 0;
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+}
+
+.devolucaoItem {
+  background-color: var(--cor-fundo-cartao);
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.devolucaoInput {
+  width: 100%;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda-cartao);
+  background-color: var(--cor-fundo-principal);
+  color: var(--cor-texto-principal);
+}
+
+/* Botões */
+.btnPrimary {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.25);
+}
+
+.btnPrimary:hover {
+  background-color: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 107, 0, 0.35);
+}
+
+.btnPrimary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btnSecondary {
+  background-color: var(--cor-fundo-secundario);
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btnSecondary:hover {
+  background-color: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.btnSecondarySmall {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  border-radius: 6px;
+}
+
+.btnSalvarTurno {
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: none;
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(16, 185, 129, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btnSalvarTurno:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+}
+
+.btnEditarTurno {
+  padding: 6px 14px;
+  border-radius: 6px;
+  background-color: var(--cor-fundo-sutil-forte);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  font-size: 0.82rem;
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btnEditarTurno:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.btnDelLine {
+  background: transparent;
+  border: none;
+  color: var(--cor-erro);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.btnDelLine:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+.btnJustificar {
+  background-color: transparent;
+  border: 1px solid var(--cor-destaque);
+  color: var(--cor-destaque);
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  transition: all 0.2s ease;
+}
+
+.btnJustificar:hover {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+}
+
+.justificativaContainer {
+  width: 100%;
+  background-color: var(--cor-fundo-secundario);
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px dashed var(--cor-borda-cartao);
+}
+
+.justificativaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.justificativaHeader h4 {
+  margin: 0;
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+}
+
+.btnCancelLink {
+  background: none;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.btnCancelLink:hover {
+  color: var(--cor-erro);
+  text-decoration: underline;
+}
+
+.readonlyBox {
+  padding: 14px;
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  color: var(--cor-texto-principal);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.actionsFooter {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cor-borda-cartao);
+  gap: 14px;
+}
+
+.animateFadeIn {
+  animation: fadeInModal 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Utilitários */
+.w100px {
+  width: 100px;
+}
+
+.w80px {
+  width: 80px;
+}
+
+.w60px {
+  width: 60px;
+}
+
+.w110px {
+  width: 110px;
+}
+
+.w120px {
+  width: 120px;
+}
+
+.w130px {
+  width: 130px;
+}
+
+.flex1 {
+  flex: 1;
+}
+
+.mt12 {
+  margin-top: 12px;
+}
+
+.mt16 {
+  margin-top: 16px;
+}
+
+/* Bloco Manutenção da Frota */
+.veiculoManutencaoContainer {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  padding: 16px;
+  margin-top: 16px;
+  margin-bottom: 20px;
+}
+
+.veiculoManutencaoHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.veiculoManutencaoTitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+[data-theme="dark"] .veiculoManutencaoTitle {
+  color: #38bdf8;
+}
+
+.veiculoManutencaoBody {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.maxWidth400 {
+  max-width: 400px;
+}
+
+.labelVeiculoManutencao {
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+}
+
+.inputVeiculoManutencao {
+  border-color: var(--cor-destaque);
+  font-weight: 600;
+}
+
+.checkboxesGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.checkboxItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cor-fundo-cartao);
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda-cartao);
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.checkboxItem:hover {
+  border-color: var(--cor-destaque);
+}
+
+.checkboxItemActive {
+  border-color: var(--cor-destaque);
+  background-color: var(--cor-fundo-sutil-forte);
+}
+
+.checkboxInput {
+  accent-color: var(--cor-destaque);
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.checkboxText {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+}
+
+.avisoContainer {
+  background-color: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  border-left: 4px solid var(--cor-destaque);
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+.avisoTitle {
+  font-weight: 700;
+  font-size: 0.82rem;
+  color: var(--cor-destaque);
+  margin: 0 0 4px 0;
+}
+
+.avisoText {
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* ========================================================= */
+/* BANNER DE ORIGEM TOTEM & PEÇAS EXTERNAS COM NOTA FISCAL  */
+/* ========================================================= */
+.bannerTotemOrigem {
+  background: rgba(255, 107, 0, 0.08);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--cor-texto-principal);
+  animation: fadeIn 0.25s ease;
+}
+
+.badgeOrigemEstoque {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #2563eb;
+  border: 1px solid rgba(59, 130, 246, 0.3);
+}
+
+.badgeOrigemExterna {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(217, 119, 6, 0.15);
+  color: #d97706;
+  border: 1px solid rgba(217, 119, 6, 0.4);
+}
+
+.btnVerNotaModal {
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #059669;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s;
+}
+
+.btnVerNotaModal:hover {
+  background-color: rgba(16, 185, 129, 0.22);
+}
+
+.miniaturaFotoNota {
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  object-fit: cover;
+  border: 1px solid var(--cor-borda-cartao);
+  cursor: pointer;
+}
+
+/* Modal de Visualização de Foto da Nota Fiscal */
+.modalFotoBackdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  animation: fadeInOverlay 0.2s ease-out;
+}
+
+.modalFotoCard {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 16px;
+  padding: 20px;
+  max-width: 90vw;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+  position: relative;
+}
+
+.modalFotoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.modalFotoImg {
+  max-width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 8px;
+  background-color: #000;
+}
+
+/* ========================================================= */
+/* Estilos para o Modal de Diff (Audit)                      */
+/* ========================================================= */
+
+.btnDiff {
+  background: transparent;
+  border: 1px solid var(--cor-destaque);
+  color: var(--cor-destaque);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 10px;
+  transition: all 0.2s ease;
+}
+
+.btnDiff:hover {
+  background-color: var(--cor-destaque);
+  color: #fff;
+}
+
+.diffList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 72vh;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.diffItem {
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.diffCampo {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding-bottom: 6px;
+}
+
+.diffComparacao {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.diffLado {
+  flex: 1;
+  padding: 12px 16px;
+  border-radius: 8px;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 450px;
+  overflow-y: auto;
+}
+
+.diffAntes {
+  background-color: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: var(--cor-texto-principal);
+}
+
+.diffDepois {
+  background-color: rgba(16, 185, 129, 0.06);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: var(--cor-texto-principal);
+}
+
+.diffSeta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cor-texto-secundario);
+}
+
+/* ==========================================
+   SELETOR DE TURNO E HORÁRIOS INTELIGENTES
+   ========================================== */
+.tipoTurnoSelector {
+  display: inline-flex;
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.btnTipoTurno {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btnTipoTurno:hover {
+  background-color: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.btnTipoTurnoActive {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+}
+
+.btnTipoTurnoActive:hover {
+  background-color: var(--cor-destaque-hover);
+  color: var(--cor-texto-inverso);
+}
+
+.horariosCardLinha {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 10px 14px;
+}
+
+.horarioItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.horarioSubLabel {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+}
+
+.horarioAte {
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 500;
+}
+
+.horarioDivisor {
+  color: var(--cor-borda-cartao);
+  font-weight: 900;
+  font-size: 1rem;
+}
+
+.badgeHorasDia {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #10b981;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-left: auto;
+}
+
+.btnAddPecaEstoque {
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  color: #3b82f6;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s;
+}
+
+.btnAddPecaEstoque:hover {
+  background: rgba(37, 99, 235, 0.16);
+  border-color: #2563eb;
+}
+
+.btnAddPecaExterna {
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #d97706;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s;
+}
+
+.btnAddPecaExterna:hover {
+  background: rgba(245, 158, 11, 0.18);
+  border-color: #b45309;
+}
+
+.btnFotoNotaAnexo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: rgba(245, 158, 11, 0.1);
+  border: 1px dashed rgba(245, 158, 11, 0.6);
+  color: #d97706;
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btnFotoNotaAnexo:hover {
+  background-color: rgba(245, 158, 11, 0.2);
+  border-color: #d97706;
+}
+
+.fotoNotaContainer {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.linhaPecaEdicao {
+  transition: background-color 0.2s ease;
+}
+
+.linhaPecaEdicao:hover {
+  background-color: var(--cor-fundo-sutil-forte);
+}
+
+/* ==========================================================================
+   Inputs Modernos (Cabeçalho de Edição)
+   ========================================================================== */
+.inputField {
+  width: 100%;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-principal);
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  outline: none;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.inputField:focus {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+  background-color: var(--cor-fundo-cartao);
+}
+
+.inputField::placeholder {
+  color: var(--cor-texto-secundario);
+  opacity: 0.7;
+}
+
+.inputField:disabled {
+  background-color: var(--cor-fundo-sutil);
+  color: var(--cor-texto-secundario);
+  cursor: not-allowed;
+  opacity: 0.8;
+}

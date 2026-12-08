@@ -1,0 +1,414 @@
+/* Header Executivo Compacto */
+.headerExecutive {
+  background: var(--cor-fundo-cartao, #ffffff);
+  border: 1px solid var(--cor-borda-cartao, #e2e8f0);
+  border-radius: 14px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.brandArea {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 240px;
+}
+
+.logoWrapper {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--cor-fundo-cartao);
+  padding: 2px;
+  border: 1px solid var(--cor-borda-cartao, #e2e8f0);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  flex-shrink: 0;
+}
+
+.logoImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.titleArea {
+  display: flex;
+  flex-direction: column;
+}
+
+.badgeAlcada {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(249, 115, 22, 0.1);
+  color: var(--cor-destaque, #ea580c);
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.4px;
+  margin-bottom: 2px;
+  align-self: flex-start;
+  border: 1px solid rgba(249, 115, 22, 0.2);
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  color: var(--cor-texto-principal, #0f172a);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.pageSubtitle {
+  margin: 1px 0 0 0;
+  color: var(--cor-texto-secundario, #64748b);
+  font-size: 0.74rem;
+  line-height: 1.25;
+}
+
+.userWrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.userActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.themeToggleBox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--cor-fundo-secundario, #f1f5f9);
+  border: 1px solid var(--cor-borda-cartao, #cbd5e1);
+  border-radius: 8px;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.themeToggleBox:hover {
+  background: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque);
+}
+
+@media (max-width: 767px) {
+  .headerExecutive {
+    padding: 10px 12px;
+  }
+
+  .topBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .brandArea {
+    min-width: 0;
+  }
+
+  .pageSubtitle {
+    display: none;
+  }
+
+  .userWrapper {
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px dashed var(--cor-borda-cartao, #e2e8f0);
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Barra Compacta de Filtro de Período */
+.periodoFilterBar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.periodoPillsRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 3px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.periodoPillBtn {
+  min-height: 40px;
+  min-width: 0;
+  padding: 0 4px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--cor-texto-secundario);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: all 0.15s ease;
+}
+
+.periodoPillBtn:hover {
+  color: var(--cor-texto-principal);
+}
+
+.periodoPillBtnAtivo {
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-destaque);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.periodoNavRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.periodoNavBtn {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+}
+
+.periodoNavBtn:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.periodoNavLabel {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 0 4px;
+}
+
+.periodoDiaWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 4px 10px;
+  box-sizing: border-box;
+}
+
+.periodoDiaIcon {
+  color: var(--cor-destaque);
+  flex-shrink: 0;
+}
+
+.periodoDateInput {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-principal);
+  font-size: 0.88rem;
+  font-weight: 600;
+  outline: none;
+  box-sizing: border-box;
+}
+
+/* Grid de Métricas Compacto */
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.statCard {
+  background: var(--cor-fundo-secundario, #f8fafc);
+  border: 1px solid var(--cor-borda-cartao, #e2e8f0);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.statCard:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.statGreen { border-left: 3px solid #16a34a; }
+.statOrange { border-left: 3px solid #f97316; }
+.statEmerald { border-left: 3px solid #10b981; }
+.statRose { border-left: 3px solid #f43f5e; }
+
+.statHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1px;
+}
+
+.statLabel {
+  font-size: 0.66rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--cor-texto-secundario, #64748b);
+  letter-spacing: 0.3px;
+}
+
+.statIcon {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.iconGreen { background: rgba(22, 163, 74, 0.15); color: #22c55e; }
+.iconOrange { background: rgba(249, 115, 22, 0.15); color: #fb923c; }
+.iconEmerald { background: rgba(16, 185, 129, 0.15); color: #34d399; }
+.iconRose { background: rgba(244, 63, 94, 0.15); color: #fb7185; }
+
+.statValueGreen, .statValueOrange, .statValueEmerald, .statValueRose {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.statValueGreen { color: #22c55e; }
+.statValueOrange { color: #fb923c; }
+.statValueEmerald { color: #34d399; }
+.statValueRose { color: #fb7185; }
+
+.statFootnote {
+  font-size: 0.66rem;
+  color: var(--cor-texto-secundario, #64748b);
+  margin-top: 1px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (min-width: 768px) {
+  .headerExecutive {
+    padding: 14px 18px;
+    margin-bottom: 14px;
+  }
+
+  .logoWrapper {
+    width: 44px;
+    height: 44px;
+  }
+
+  .pageTitle {
+    font-size: 1.25rem;
+  }
+
+  .pageSubtitle {
+    font-size: 0.78rem;
+  }
+
+  .statsGrid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .statCard {
+    padding: 10px 14px;
+  }
+
+  .statValueGreen, .statValueOrange, .statValueEmerald, .statValueRose {
+    font-size: 1.25rem;
+  }
+
+  .periodoFilterBar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .periodoPillsRow {
+    width: auto;
+    min-width: 360px;
+  }
+
+  .periodoPillBtn {
+    font-size: 0.78rem;
+    padding: 0 12px;
+  }
+
+  .periodoNavRow {
+    width: auto;
+    min-width: 240px;
+  }
+
+  .periodoDiaWrapper {
+    width: auto;
+    min-width: 210px;
+  }
+}
+

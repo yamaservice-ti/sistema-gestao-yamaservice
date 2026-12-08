@@ -1,0 +1,71 @@
+.listaPendentes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 50px 24px;
+  background: var(--cor-fundo-cartao, #ffffff);
+  border: 1px dashed var(--cor-borda-cartao, #cbd5e1);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.emptyIconWrapper {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+}
+
+.emptyIcon {
+  color: #10b981;
+}
+
+.emptyTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal, #0f172a);
+  letter-spacing: -0.02em;
+}
+
+.emptyDesc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--cor-texto-secundario, #64748b);
+  max-width: 440px;
+  line-height: 1.4;
+}
+
+.emptyBadge {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(22, 163, 74, 0.15);
+  color: #22c55e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  border-radius: 20px;
+  border: 1px solid rgba(22, 163, 74, 0.3);
+}
+
+@media (min-width: 768px) {
+  .emptyState {
+    padding: 70px 32px;
+  }
+}

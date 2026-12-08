@@ -1,0 +1,506 @@
+.card {
+  background-color: var(--cor-fundo-cartao);
+  border-radius: 12px;
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 16px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.searchBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+  background-color: var(--cor-fundo-sutil);
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.searchGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 200px;
+}
+
+.searchGroupDate {
+  flex: 0 1 auto;
+  min-width: 130px;
+}
+
+.searchLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+}
+
+.searchInput {
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  background-color: var(--cor-fundo-principal);
+  color: var(--cor-texto-principal);
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.searchInput:focus {
+  border-color: var(--cor-destaque);
+}
+
+.tableContainer {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.75rem;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+}
+
+.table th,
+.table td {
+  padding: 4px 8px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.table th {
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  background-color: var(--cor-fundo-sutil-forte);
+  white-space: nowrap;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: var(--cor-fundo-sutil);
+}
+
+.table tbody tr:hover {
+  background-color: rgba(255, 107, 0, 0.05); /* Laranja super sutil ao passar o mouse */
+}
+
+.tableRow {
+  cursor: pointer;
+}
+
+.emptyState {
+  padding: 20px;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+}
+
+/* Badges */
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.badgeInfo {
+  background-color: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+}
+
+.badgeSuccess {
+  background-color: rgba(16, 185, 129, 0.1);
+  color: #10b981;
+}
+
+.badgeDanger {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badgeNeutral {
+  background-color: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-secundario);
+}
+
+.animateFadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- KPIs --- */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.kpiCard {
+  background-color: var(--cor-fundo-secundario, #111827);
+  border: 1px solid var(--cor-borda-cartao, #374151);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.2s ease;
+}
+
+.kpiCard:hover {
+  border-color: var(--cor-destaque, #FF6B00);
+  transform: translateY(-2px);
+}
+
+.kpiIconBox {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.kpiInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.kpiValue {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal, #fff);
+  line-height: 1.2;
+}
+
+.kpiLabel {
+  font-size: 0.6rem;
+  color: var(--cor-texto-secundario, #9ca3af);
+  font-weight: 500;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+
+.kpiCardActive {
+  border-color: var(--cor-destaque, #FF6B00) !important;
+  box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.2);
+}
+.kpiCardActiveNeutral {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+.kpiCardActiveSuccess {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.2);
+}
+.kpiCardActiveDanger {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.2);
+}
+
+.badgeColaborador {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(255, 107, 0, 0.15);
+  color: var(--cor-destaque, #ff6b00);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  cursor: help;
+}
+
+.badgeFoto {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background-color: rgba(59, 130, 246, 0.15);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  cursor: help;
+}
+
+/* --- Filtro de Fornecedor / Popover Moderno --- */
+.searchGroupFornecedor {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.popoverTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  background-color: var(--cor-fundo-principal);
+  color: var(--cor-texto-principal);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  height: 38px;
+}
+
+.popoverTrigger:hover {
+  border-color: var(--cor-destaque);
+}
+
+.popoverTriggerActive {
+  border-color: var(--cor-destaque);
+  background-color: rgba(255, 107, 0, 0.08);
+  color: var(--cor-destaque);
+  font-weight: 600;
+}
+
+.popoverContainer {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 280px;
+  max-width: 340px;
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: fadeIn 0.15s ease-out;
+}
+
+.popoverSearchBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+.popoverSearchInput {
+  border: none;
+  background: transparent;
+  color: var(--cor-texto-principal);
+  font-size: 0.8rem;
+  width: 100%;
+  outline: none;
+}
+
+.popoverActions {
+  display: flex;
+  gap: 8px;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding-bottom: 8px;
+}
+
+.popoverActionBtn {
+  background: none;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.popoverActionBtn:hover {
+  background-color: var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+  border-color: var(--cor-destaque);
+}
+
+.popoverList {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 2px;
+}
+
+.popoverItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  color: var(--cor-texto-principal);
+  transition: background-color 0.15s ease;
+}
+
+.popoverItem:hover {
+  background-color: var(--cor-fundo-sutil);
+}
+
+.popoverCheckbox {
+  cursor: pointer;
+  accent-color: var(--cor-destaque);
+  flex-shrink: 0;
+}
+
+.popoverItemNome {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popoverItemCount {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 10px;
+  background-color: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-secundario);
+  flex-shrink: 0;
+}
+
+.popoverItemCountActive {
+  background-color: rgba(255, 107, 0, 0.15);
+  color: var(--cor-destaque);
+}
+
+.popoverEmpty {
+  padding: 16px;
+  font-size: 0.75rem;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+}
+
+/* --- Botão de Limpar Filtros Gerais --- */
+.searchGroupAction {
+  display: flex;
+  align-items: flex-end;
+  flex: 0 0 auto;
+}
+
+.btnLimparGeral {
+  background: none;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  transition: all 0.2s ease;
+}
+
+.btnLimparGeral:hover {
+  border-color: var(--cor-erro, #ef4444);
+  color: var(--cor-erro, #ef4444);
+  background-color: rgba(239, 68, 68, 0.08);
+}
+
+/* --- Chips de Filtros Ativos --- */
+.chipsContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  width: 100%;
+  padding-top: 10px;
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.chipsLabel {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+}
+
+.chipsList {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(255, 107, 0, 0.12);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  color: var(--cor-destaque);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 14px;
+}
+
+.chipRemoveBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-radius: 50%;
+  transition: color 0.15s ease;
+}
+
+.chipRemoveBtn:hover {
+  color: var(--cor-erro, #ef4444);
+}
+
+.chipClearAll {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+  text-decoration: underline;
+  padding: 2px 4px;
+  transition: color 0.15s ease;
+}
+
+.chipClearAll:hover {
+  color: var(--cor-erro, #ef4444);
+}
+

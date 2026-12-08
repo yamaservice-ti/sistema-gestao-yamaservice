@@ -1,0 +1,1526 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  margin: 0 auto;
+  animation: fadeIn 0.4s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding-bottom: 10px;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.iconHighlight {
+  color: var(--cor-destaque);
+  background: rgba(249, 115, 22, 0.15);
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--cor-texto-principal);
+}
+
+.header p {
+  margin: 2px 0 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 0.82rem;
+}
+
+.loading {
+  text-align: center;
+  padding: 40px;
+  color: var(--cor-texto-secundario);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 20px;
+  background: var(--cor-fundo-cartao);
+  border-radius: 12px;
+  border: 2px dashed var(--cor-borda-cartao);
+  text-align: center;
+}
+
+.empty h3 {
+  margin: 16px 0 8px 0;
+  color: var(--cor-texto-principal);
+}
+
+.empty p {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+}
+
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.card {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  overflow: hidden;
+  transition: all 0.2s;
+}
+
+.card:hover {
+  border-color: rgba(249, 115, 22, 0.3);
+}
+
+.card.expanded {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 4px 20px var(--cor-fundo-sutil-forte);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  cursor: pointer;
+  background-color: var(--cor-fundo-secundario);
+}
+
+.cardInfo {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.detalhe, .idBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--cor-texto-secundario);
+  letter-spacing: 0.05em;
+  font-weight: 600;
+}
+
+.value {
+  font-size: 0.85rem;
+  color: var(--cor-texto-principal);
+  font-weight: 500;
+}
+
+.idBox .value {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+}
+
+.cardBody {
+  padding: 10px 14px;
+  background-color: var(--cor-fundo-principal);
+  border-top: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.itemSection {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.itemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding-bottom: 8px;
+}
+
+.itemInfoMain {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.itemInfoMain h4 {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--cor-texto-principal);
+}
+
+.badgeCodigo {
+  background-color: var(--cor-fundo-sutil);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  align-self: flex-start;
+}
+
+.badgeSubstituto {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  font-size: 0.7rem;
+  font-weight: bold;
+  padding: 2px 6px;
+  border-radius: 4px;
+  align-self: flex-start;
+}
+
+.itemAcoesTop {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.qtdBadge {
+  background-color: rgba(249, 115, 22, 0.1);
+  color: var(--cor-destaque);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: bold;
+  font-size: 0.85rem;
+}
+
+.ultimaCompraCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--cor-fundo-sutil);
+  border: 1px dashed var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 12px;
+  margin-top: 6px;
+  flex-wrap: wrap;
+}
+
+.ultimaCompraInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-principal);
+}
+
+.ultimaCompraTag {
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--cor-sucesso);
+  font-weight: bold;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btnUsarUltimaCompra {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-destaque);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+
+.btnUsarUltimaCompra:hover {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border-color: var(--cor-destaque);
+}
+
+.btnAcaoPequeno {
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnAcaoPequeno:hover {
+  background: var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+  border-color: var(--cor-texto-secundario);
+}
+
+.cotacoesArea {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.semCotacao {
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
+  font-style: italic;
+  margin: 0;
+}
+
+.tabelaCotacoes {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tabelaCotacoes th {
+  text-align: left;
+  padding: 8px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: var(--cor-texto-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.tabelaCotacoes td {
+  padding: 8px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.inputIconWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: var(--cor-texto-secundario);
+}
+
+.inputIconWrapper select,
+.inputIconWrapper input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-principal);
+  font-size: 0.85rem;
+  outline: none;
+  width: 100%;
+}
+
+.inputIconWrapper select option {
+  background-color: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+}
+
+.tabelaCotacoes input[type="number"] {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: var(--cor-texto-principal);
+  font-size: 0.85rem;
+  outline: none;
+  width: 100%;
+}
+
+.btnRemover {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnRemover:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+}
+
+.btnAddCotacao {
+  align-self: flex-start;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: 1px dashed var(--cor-destaque);
+  color: var(--cor-destaque);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnAddCotacao:hover {
+  background-color: rgba(249, 115, 22, 0.1);
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.btnCancelarConcorrencia {
+  background-color: transparent;
+  color: var(--cor-erro, #ef4444);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  padding: 11px 20px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.btnCancelarConcorrencia:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: var(--cor-erro, #ef4444);
+  transform: translateY(-1px);
+}
+
+.btnFinalizar {
+  background-color: #10b981; /* Green */
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnFinalizar:hover {
+  background-color: #059669;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+}
+
+/* Barra de Ações em Massa / Coletiva */
+.loteBar {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  margin-bottom: 4px;
+}
+
+.loteBarInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.loteBarTitle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.loteBarSub {
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+}
+
+.loteBarActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.btnLoteAutoCotar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #f59e0b;
+  color: #ffffff;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.25);
+}
+
+.btnLoteAutoCotar:hover:not(:disabled) {
+  background-color: #d97706;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+.btnLoteAutoCotar:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.btnLoteAddFornecedor {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 2px 6px rgba(255, 107, 0, 0.25);
+}
+
+.btnLoteAddFornecedor:hover {
+  background-color: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.4);
+}
+
+/* Barra de Alternador de Visualização */
+.viewToggleBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 6px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.viewToggleGroup {
+  display: inline-flex;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.btnToggleVisao {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--cor-texto-secundario);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnToggleVisao:hover {
+  color: var(--cor-texto-principal);
+}
+
+.btnToggleVisaoAtivo {
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-destaque);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Tabela Compacta de Cotações */
+.tabelaCompactaCard {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.tabelaCompactaWrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabelaCompacta {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  table-layout: fixed;
+}
+
+.tabelaCompacta th {
+  background: var(--cor-fundo-secundario);
+  color: var(--cor-texto-secundario);
+  text-align: left;
+  padding: 10px 12px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.tabelaCompacta td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  vertical-align: top;
+  color: var(--cor-texto-principal);
+  overflow: hidden;
+}
+
+.tabelaCompacta tr:last-child td {
+  border-bottom: none;
+}
+
+.tabelaCompacta tr:hover td {
+  background-color: var(--cor-fundo-sutil);
+}
+
+.colItemCompacto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.colItemTopo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.itemDescricaoCompacta {
+  margin: 0;
+  font-weight: 600;
+  font-size: 0.88rem;
+  color: var(--cor-texto-principal);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.colItemRodape {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.75rem;
+}
+
+.btnSubstituirCompacto {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btnSubstituirCompacto:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.refUltimaCompraCompacta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  color: var(--cor-sucesso);
+  max-width: 100%;
+}
+
+.btnUsarUltimaCompraMini {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--cor-sucesso);
+  color: #ffffff;
+  border: none;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 4px;
+  transition: opacity 0.15s;
+  flex-shrink: 0;
+}
+
+.btnUsarUltimaCompraMini:hover {
+  opacity: 0.85;
+}
+
+.colCotacoesTd {
+  padding: 8px 10px;
+  vertical-align: top;
+}
+
+.cotacoesListaCompacta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.cotacaoLinhaCompacta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 4px 6px;
+  transition: all 0.15s;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.cotacaoLinhaCompacta:hover {
+  border-color: rgba(255, 107, 0, 0.4);
+}
+
+.cotacaoFornecedorCol {
+  flex: 1;
+  min-width: 0;
+}
+
+.cotacaoPrecoCol {
+  width: 105px;
+  flex-shrink: 0;
+}
+
+.inputPrecoWrapper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 4px 6px;
+  color: var(--cor-texto-secundario);
+  box-sizing: border-box;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+.inputPrecoWrapper:focus-within {
+  border-color: var(--cor-destaque);
+}
+
+.inputPrecoWrapper input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-principal);
+  font-size: 0.82rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.cotacaoPrazoCol {
+  width: 65px;
+  flex-shrink: 0;
+}
+
+.cotacaoPrazoCol input {
+  width: 100%;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 5px 4px;
+  color: var(--cor-texto-principal);
+  font-size: 0.82rem;
+  outline: none;
+  text-align: center;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+}
+
+.cotacaoPrazoCol input:focus {
+  border-color: var(--cor-destaque);
+}
+
+.btnRemoverCompacto {
+  background: transparent;
+  border: none;
+  color: #ef4444;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s;
+}
+
+.btnRemoverCompacto:hover {
+  background-color: rgba(239, 68, 68, 0.12);
+  transform: scale(1.05);
+}
+
+.acoesItemCompacto {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.btnAddCotacaoMini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--cor-fundo-secundario);
+  border: 1px dashed var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btnAddCotacaoMini:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+  background: var(--cor-fundo-sutil);
+}
+
+.btnAutoCotarMini {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 107, 0, 0.08);
+  border: 1px solid rgba(255, 107, 0, 0.25);
+  color: var(--cor-destaque);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btnAutoCotarMini:hover:not(:disabled) {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+}
+
+.btnAutoCotarMini:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cotacoesVazioCompacto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.8rem;
+  font-style: italic;
+  padding: 4px 0;
+}
+
+/* Modal Sem Fornecedor (Omie) */
+.modalSemFornOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeInModal 0.2s ease-out;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalSemFornCard {
+  background: var(--cor-fundo-cartao);
+  padding: 32px;
+  border-radius: 16px;
+  width: 1120px;
+  max-width: 96vw;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.4);
+  border: 1px solid var(--cor-borda-cartao);
+  animation: slideUpModal 0.25s ease-out;
+}
+
+@keyframes slideUpModal {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modalSemFornHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.modalSemFornAlert {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-left: 4px solid var(--cor-destaque);
+  border-radius: 10px;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  font-size: 0.92rem;
+  color: var(--cor-texto-principal);
+  line-height: 1.5;
+}
+
+.modalSemFornTableWrapper {
+  flex: 1;
+  min-height: 180px;
+  max-height: 440px;
+  overflow-y: auto;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  margin-bottom: 24px;
+  background: var(--cor-fundo-principal);
+}
+
+.modalSemFornTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.modalSemFornTable th {
+  position: sticky;
+  top: 0;
+  background: var(--cor-fundo-secundario);
+  color: var(--cor-texto-secundario);
+  padding: 12px 16px;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  z-index: 1;
+}
+
+.modalSemFornTable td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.modalSemFornFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-top: 14px;
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.modalSemFornAcoes {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btnCancelarModal {
+  padding: 12px 20px;
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnCancelarModal:hover {
+  background: var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+}
+
+.btnCarregarSecundario {
+  padding: 12px 20px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  opacity: 0.85;
+}
+
+.btnCarregarSecundario:hover {
+  opacity: 1;
+  border-color: var(--cor-destaque);
+}
+
+.btnIgnorarRecomendado {
+  padding: 12px 24px;
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: 2px solid var(--cor-destaque);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 4px 15px rgba(255, 107, 0, 0.35);
+  transition: all 0.2s;
+  position: relative;
+}
+
+.btnIgnorarRecomendado:hover {
+  background: var(--cor-destaque-hover);
+  border-color: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(255, 107, 0, 0.45);
+}
+
+.tagRecomendado {
+  background: rgba(255, 255, 255, 0.25);
+  color: var(--cor-texto-inverso);
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.refUltimaCompraWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+
+.btnVerHistoricoDiscreto {
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btnVerHistoricoDiscreto:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+  background-color: rgba(255, 107, 0, 0.08);
+}
+
+.btnVerHistoricoCard {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btnVerHistoricoCard:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+  background-color: rgba(255, 107, 0, 0.08);
+}
+
+/* Botão Adicionar Produto na barra de lote */
+.btnLoteAddProduto {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--cor-fundo-secundario);
+  color: var(--cor-destaque);
+  border: 1px solid var(--cor-destaque);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnLoteAddProduto:hover:not(:disabled) {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  transform: translateY(-1px);
+}
+
+.btnLoteAddProduto:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* Quantidade clicável para edição + indicativo de quantidade pedida original */
+.qtdWrapperCol {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.qtdBadgeClicavel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background-color: rgba(249, 115, 22, 0.1);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.qtdBadgeClicavel:hover {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border-color: var(--cor-destaque);
+}
+
+.qtdPencilIcon {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+.badgeQtdOriginal {
+  font-size: 0.7rem;
+  color: var(--cor-texto-secundario);
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 4px;
+  padding: 1px 6px;
+  white-space: nowrap;
+}
+
+/* Botão Excluir Peça (diferenciado da lixeira simples de fornecedor) */
+.btnExcluirPecaCompacto {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--cor-erro);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.btnExcluirPecaCompacto:hover:not(:disabled) {
+  background: var(--cor-erro);
+  color: var(--cor-texto-inverso);
+  border-color: var(--cor-erro);
+}
+
+.btnExcluirPecaCompacto:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.itemAcoesTopBotoes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btnExcluirPecaCard {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--cor-erro);
+  padding: 5px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btnExcluirPecaCard:hover:not(:disabled) {
+  background: var(--cor-erro);
+  color: var(--cor-texto-inverso);
+  border-color: var(--cor-erro);
+}
+
+.btnExcluirPecaCard:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Mini-Modais (Editar Quantidade e Excluir Peça) */
+.modalAcaoItemOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(4px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  animation: fadeInModal 0.2s ease-out;
+}
+
+.modalAcaoItemCard {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  width: 480px;
+  max-width: 100%;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  animation: slideUpModal 0.2s ease-out;
+}
+
+.modalAcaoItemHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modalAcaoItemTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.modalAcaoItemTitleGroup h3 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--cor-texto-principal);
+}
+
+.modalAcaoItemTitleGroup span {
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+}
+
+.modalAcaoItemIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(255, 107, 0, 0.14);
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modalAcaoItemIconDanger {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.14);
+  color: var(--cor-erro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btnFecharModalAcao {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnFecharModalAcao:hover:not(:disabled) {
+  background: var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+}
+
+.modalAcaoItemResumo {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.modalAcaoItemResumo strong {
+  font-size: 0.9rem;
+  color: var(--cor-texto-principal);
+  word-break: break-word;
+}
+
+.modalResumoQtdInfo {
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+}
+
+.modalAcaoItemField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modalAcaoItemField label {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+}
+
+.modalQtdInputRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modalQtdInput {
+  flex: 1;
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 10px 12px;
+  color: var(--cor-texto-principal);
+  font-size: 1rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.modalQtdInput:focus {
+  border-color: var(--cor-destaque);
+}
+
+.modalQtdUnidadeTag {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.modalAcaoItemAlerta {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  color: var(--cor-texto-principal);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  line-height: 1.4;
+}
+
+.modalAcaoItemAlerta svg {
+  color: #d97706;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.modalAcaoItemErro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  color: var(--cor-erro);
+  padding: 9px 12px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 500;
+}
+
+.modalAcaoItemFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.btnConfirmarQtdModal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btnConfirmarQtdModal:hover:not(:disabled) {
+  background: var(--cor-destaque-hover);
+}
+
+.btnConfirmarQtdModal:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.btnConfirmarExcluirModal {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 18px;
+  background: var(--cor-erro);
+  color: var(--cor-texto-inverso);
+  border: none;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.btnConfirmarExcluirModal:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btnConfirmarExcluirModal:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .itemHeader {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .itemAcoesTop {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .itemAcoesTopBotoes {
+    justify-content: flex-start;
+  }
+
+  .loteBarActions {
+    width: 100%;
+  }
+
+  .loteBarActions button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}
+
+
+

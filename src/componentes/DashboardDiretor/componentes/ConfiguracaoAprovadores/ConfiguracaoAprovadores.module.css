@@ -1,0 +1,1059 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-bottom: 40px;
+}
+
+.topoAprovadores {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 20px;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+}
+
+.topoInfo {
+  max-width: 700px;
+}
+
+.topoTitulo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  margin: 0 0 6px 0;
+}
+
+.topoSubtitulo {
+  font-size: 0.88rem;
+  color: var(--cor-texto-secundario);
+  margin: 0;
+  line-height: 1.45;
+}
+
+.btnNovoAprovador {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.25);
+}
+
+.btnNovoAprovador:hover {
+  background: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+}
+
+/* KPI CARDS */
+.kpiGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.kpiCard {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kpiHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.kpiLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--cor-texto-secundario);
+}
+
+.kpiIconWrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-destaque);
+}
+
+.kpiValor {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.kpiFootnote {
+  font-size: 0.75rem;
+  color: var(--cor-texto-secundario);
+}
+
+/* BARRA DE FILTROS DOS APROVADORES */
+.filtrosBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.filtrosControlesEsquerda {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.filtroSelectWrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 14px;
+  color: var(--cor-texto-secundario);
+  min-width: 300px;
+}
+
+.filtroSelect {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-principal);
+  font-size: 0.88rem;
+  font-weight: 600;
+  outline: none;
+  width: 100%;
+  cursor: pointer;
+}
+
+.filtroSelect option {
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+}
+
+.filtrosControlesDireita {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.statusPillsNav {
+  display: flex;
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.statusPillBtn {
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.statusPillBtn:hover {
+  color: var(--cor-texto-principal);
+}
+
+.statusPillBtnAtivo {
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-destaque);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+.pillBadge {
+  background: var(--cor-fundo-sutil-forte);
+  padding: 2px 6px;
+  border-radius: 10px;
+  font-size: 0.72rem;
+}
+
+.btnResetFiltros {
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 7px 12px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btnResetFiltros:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+  border-color: var(--cor-destaque);
+}
+
+/* LISTA DE CARDS DE APROVADORES */
+.listaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+}
+
+.cardAprovador {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+  transition: all 0.2s ease;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.cardAprovador:hover {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.cardAprovadorInativo {
+  opacity: 0.65;
+  filter: grayscale(0.6);
+}
+
+.cardTopo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.avatarArea {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.avatarCircle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--cor-fundo-sutil-forte);
+  border: 2px solid var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--cor-destaque);
+  flex-shrink: 0;
+}
+
+.aprovadorDados {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+}
+
+.aprovadorNome {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.aprovadorUsername {
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+  font-family: monospace;
+}
+
+.statusBadgeAtivo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(34, 197, 94, 0.15);
+  color: var(--cor-sucesso);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.statusBadgeInativo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--cor-erro);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+/* REGRAS DE ALÇADA NO CARD */
+.regrasAlcadaBox {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px;
+  background: var(--cor-fundo-secundario);
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.regraItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.regraChave {
+  color: var(--cor-texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.regraValor {
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+/* BARRA DE CONSUMO DO MÊS */
+.consumoBox {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.consumoLabelRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+}
+
+.consumoValores {
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.barraProgresso {
+  width: 100%;
+  height: 8px;
+  background: var(--cor-fundo-sutil-forte);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.barraPreenchimentoVerde {
+  height: 100%;
+  background: var(--cor-sucesso);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.barraPreenchimentoLaranja {
+  height: 100%;
+  background: #f59e0b;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.barraPreenchimentoVermelha {
+  height: 100%;
+  background: var(--cor-erro);
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.saldoRestante {
+  font-size: 0.75rem;
+  color: var(--cor-texto-secundario);
+  display: flex;
+  justify-content: space-between;
+}
+
+/* MINIATURA DE ASSINATURA */
+.assinaturaBox {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  background: var(--cor-fundo-secundario);
+  border-radius: 6px;
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+}
+
+.assinaturaMiniatura {
+  height: 24px;
+  max-width: 90px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 4px;
+  padding: 2px 4px;
+}
+
+/* AÇÕES DO CARD */
+.cardAcoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--cor-borda-cartao);
+  flex-wrap: wrap;
+}
+
+.cardAcoesPrimarias {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cardAcoesSecundarias {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btnAcaoEditar {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  color: var(--cor-texto-principal);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnAcaoEditar:hover {
+  background: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque);
+}
+
+.btnAcaoLinkSenha {
+  background: rgba(255, 107, 0, 0.12) !important;
+  color: var(--cor-destaque) !important;
+  border-color: rgba(255, 107, 0, 0.3) !important;
+}
+
+.btnAcaoLinkSenha:hover {
+  background: rgba(255, 107, 0, 0.2) !important;
+  border-color: var(--cor-destaque) !important;
+}
+
+.btnAcaoStatus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 34px;
+}
+
+.btnAcaoStatus:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.btnAcaoExcluir {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  color: var(--cor-erro);
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 34px;
+}
+
+.btnAcaoExcluir:hover {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: var(--cor-erro);
+}
+
+/* VAZIO */
+.emptyState {
+  padding: 60px 20px;
+  text-align: center;
+  background: var(--cor-fundo-cartao);
+  border: 1px dashed var(--cor-borda-cartao);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.emptyStateTitulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  margin: 0;
+}
+
+.emptyStateTexto {
+  font-size: 0.88rem;
+  color: var(--cor-texto-secundario);
+  max-width: 480px;
+  margin: 0;
+}
+
+/* MODAL DE CADASTRO/EDIÇÃO */
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+}
+
+.modalConteudo {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 620px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.modalTitulo {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.btnFecharModal {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.btnFecharModal:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.modalBody {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formGridDuasColunas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .formGridDuasColunas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.formLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.formInput {
+  padding: 10px 14px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  color: var(--cor-texto-principal);
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.formInput:focus {
+  border-color: var(--cor-destaque);
+}
+
+.formHelp {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+}
+
+/* CANVAS DE ASSINATURA */
+.canvasWrapper {
+  border: 1px dashed var(--cor-borda-cartao);
+  border-radius: 8px;
+  background: #ffffff;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.canvasAssinatura {
+  width: 100%;
+  height: 140px;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.canvasAcoes {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 12px;
+  background: var(--cor-fundo-secundario);
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.btnLimparCanvas {
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btnLimparCanvas:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.modalFooter {
+  padding: 18px 24px;
+  border-top: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btnCancelar {
+  padding: 10px 16px;
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  color: var(--cor-texto-principal);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btnSalvar {
+  padding: 10px 20px;
+  background: var(--cor-destaque);
+  border: none;
+  border-radius: 8px;
+  color: var(--cor-texto-inverso);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.btnSalvar:hover {
+  background: var(--cor-destaque-hover);
+}
+
+/* AUTOCOMPLETE DE COLABORADORES / FORNECEDORES OMIE */
+.dropdownSugestoes {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 230px;
+  overflow-y: auto;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-destaque);
+  border-radius: 8px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  z-index: 99999;
+  margin-top: 4px;
+}
+
+.dropdownItemSugestao {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  cursor: pointer;
+  transition: background 0.15s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdownItemSugestao:last-child {
+  border-bottom: none;
+}
+
+.dropdownItemSugestao:hover {
+  background: var(--cor-fundo-sutil-forte);
+}
+
+.dropdownItemNome {
+  font-size: 0.88rem;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.dropdownItemFantasia {
+  font-size: 0.78rem;
+  color: var(--cor-destaque);
+  font-weight: 600;
+}
+
+.dropdownItemMeta {
+  font-size: 0.74rem;
+  color: var(--cor-texto-secundario);
+  display: flex;
+  gap: 12px;
+}
+
+.dropdownItemVazio {
+  padding: 14px;
+  font-size: 0.82rem;
+  color: var(--cor-texto-secundario);
+  text-align: center;
+  font-style: italic;
+}
+
+@media (max-width: 900px) {
+  .kpiGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .listaGrid {
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    gap: 16px;
+    padding-bottom: 24px;
+  }
+
+  .topoAprovadores {
+    padding: 14px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .topoTitulo {
+    font-size: 1.15rem;
+  }
+
+  .topoSubtitulo {
+    font-size: 0.82rem;
+  }
+
+  .btnNovoAprovador {
+    width: 100%;
+    justify-content: center;
+    height: 42px;
+  }
+
+  .kpiGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .kpiCard {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .kpiValor {
+    font-size: 1.22rem;
+  }
+
+  .kpiLabel {
+    font-size: 0.68rem;
+  }
+
+  .kpiFootnote {
+    font-size: 0.68rem;
+  }
+
+  .filtrosBar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .filtrosControlesEsquerda,
+  .filtrosControlesDireita {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .filtroSelectWrapper {
+    width: 100%;
+    min-width: 0;
+    padding: 8px 10px;
+  }
+
+  .statusPillsNav {
+    width: 100%;
+    display: flex;
+  }
+
+  .statusPillBtn {
+    flex: 1;
+    justify-content: center;
+    padding: 8px 4px;
+    font-size: 0.76rem;
+  }
+
+  .btnResetFiltros {
+    width: 100%;
+    justify-content: center;
+    height: 38px;
+  }
+
+  .listaGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cardAprovador {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .cardTopo {
+    gap: 8px;
+  }
+
+  .avatarCircle {
+    width: 40px;
+    height: 40px;
+    font-size: 0.95rem;
+  }
+
+  .aprovadorNome {
+    font-size: 0.94rem;
+  }
+
+  .regrasAlcadaBox {
+    padding: 10px;
+    gap: 8px;
+  }
+
+  .regraItem {
+    font-size: 0.8rem;
+    gap: 6px;
+  }
+
+  .consumoLabelRow {
+    font-size: 0.74rem;
+    flex-wrap: wrap;
+  }
+
+  .saldoRestante {
+    font-size: 0.72rem;
+  }
+
+  .cardAcoes {
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 10px;
+  }
+
+  .cardAcoesPrimarias {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  .btnAcaoEditar {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 6px;
+    font-size: 0.78rem;
+    min-height: 40px;
+    text-align: center;
+    justify-content: center;
+    white-space: normal;
+  }
+
+  .cardAcoesSecundarias {
+    width: 100%;
+    display: flex;
+    gap: 8px;
+  }
+
+  .btnAcaoStatus,
+  .btnAcaoExcluir {
+    flex: 1;
+    min-height: 38px;
+    justify-content: center;
+  }
+
+  .modalConteudo {
+    width: calc(100% - 16px);
+    margin: 8px;
+    max-height: 94vh;
+    border-radius: 12px;
+  }
+
+  .modalHeader {
+    padding: 14px 16px;
+  }
+
+  .modalBody {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+
+  .formGridDuasColunas {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .modalFooter {
+    padding: 12px 16px;
+    flex-direction: column-reverse;
+    gap: 8px;
+  }
+
+  .btnModalCancelar,
+  .btnModalSalvar {
+    width: 100%;
+    justify-content: center;
+    height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .kpiGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .cardAcoesPrimarias {
+    flex-direction: column;
+  }
+}

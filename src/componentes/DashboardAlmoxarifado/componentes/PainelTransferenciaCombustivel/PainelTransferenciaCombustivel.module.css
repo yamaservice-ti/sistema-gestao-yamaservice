@@ -1,0 +1,299 @@
+.container {
+  width: 100%;
+  margin: 0 auto;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  gap: 12px;
+}
+
+.headerTitleContainer {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.iconHighlight {
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.1);
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: content-box;
+}
+
+.titulo {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.subtitulo {
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+  margin: 2px 0 0 0;
+}
+
+.acoesHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btnRefresh {
+  background: var(--cor-fundo-secundario);
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  height: 32px;
+  transition: all 0.2s;
+}
+
+.btnRefresh:hover {
+  background: var(--cor-fundo-sutil);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.girando {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.btnNovo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: none;
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  cursor: pointer;
+  height: 32px;
+  transition: all 0.2s;
+}
+
+.btnNovo:hover {
+  background-color: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+}
+
+/* CARDS DE SALDO DOS TANQUES / COMBOIOS - PADRÃO COMPACTO DO ALMOXARIFADO */
+.cardsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+}
+
+.cardTanque {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.cardTanque:hover {
+  transform: translateY(-2px);
+  border-color: var(--cor-destaque);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.cardComboio {
+  border-left: 3px solid var(--cor-destaque);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cardTitulo {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardCorpo {
+  display: flex;
+  flex-direction: column;
+}
+
+.cardSaldo {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+
+.cardLegenda {
+  font-size: 0.6875rem;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-top: 1px;
+}
+
+/* SEÇÃO DE TABELA DE TRANSFERÊNCIAS */
+.secaoTabela {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.barraPesquisa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inputSearchWrapper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 0 10px;
+  height: 28px;
+  flex: 1;
+  max-width: 320px;
+  transition: border-color 0.2s;
+}
+
+.inputSearchWrapper:focus-within {
+  border-color: var(--cor-destaque);
+}
+
+.searchIcon {
+  color: var(--cor-texto-secundario);
+  flex-shrink: 0;
+}
+
+.inputBusca {
+  border: none;
+  background: transparent;
+  color: var(--cor-texto-principal);
+  font-size: 0.78rem;
+  outline: none;
+  width: 100%;
+}
+
+.contadorRegistros {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+}
+
+.tabelaContainer {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.tabela th {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: var(--cor-fundo-secundario);
+  white-space: nowrap;
+}
+
+.tabela td {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  font-size: 0.8rem;
+  vertical-align: middle;
+}
+
+.tabela tbody tr {
+  transition: all 0.2s;
+}
+
+.tabela tbody tr:hover {
+  background-color: var(--cor-fundo-sutil);
+}
+
+.tagOrigem {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-secundario);
+}
+
+.tagDestino {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background-color: var(--cor-fundo-sutil-forte);
+  color: var(--cor-destaque);
+  border: 1px solid var(--cor-destaque);
+}

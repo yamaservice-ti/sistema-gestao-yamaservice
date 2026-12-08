@@ -1,0 +1,137 @@
+.appLayout {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--cor-fundo-principal);
+}
+
+.appContent {
+  flex: 1;
+  overflow-y: auto;
+  height: 100vh;
+  position: relative;
+}
+
+.dashboardOsContainer {
+  padding: 24px;
+  width: 100%;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Header */
+.osHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  background-color: var(--cor-fundo-cartao);
+  padding: 16px 24px;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.osLogoContainer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.openMenuBtn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #1e293b;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.headerLogoImg {
+  height: 48px;
+  width: auto;
+  border-radius: 8px;
+}
+
+.osTitle {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.osSubtitle {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--cor-texto-secundario);
+}
+
+.osActions {
+  display: flex;
+  gap: 8px;
+}
+
+.btnPrimary {
+  background-color: var(--cor-destaque);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.2);
+}
+
+.btnPrimary:hover {
+  background-color: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(255, 107, 0, 0.3);
+}
+
+.btnPrimaryMargin {
+  margin-right: 16px;
+}
+
+.btnSecondary {
+  background-color: transparent;
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.btnSecondary:hover {
+  background-color: var(--cor-fundo-sutil);
+  border-color: var(--cor-texto-secundario);
+}
+
+.btnSecondaryActive {
+  background-color: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque);
+}
+
+.animateFadeIn {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.noPrint {
+  /* Used to hide main container on print */
+}

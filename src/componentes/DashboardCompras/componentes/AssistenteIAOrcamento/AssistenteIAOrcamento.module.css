@@ -1,0 +1,624 @@
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+}
+
+.modalContent {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  width: 550px;
+  max-width: 95%;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.header {
+  padding: 20px 24px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cor-fundo-secundario);
+}
+
+.header h3 {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor-destaque);
+  font-size: 1.2rem;
+}
+
+.closeBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--cor-texto-secundario);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.closeBtn:hover {
+  background: var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+}
+
+.body {
+  padding: 30px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--cor-fundo-cartao);
+}
+
+.dropzone {
+  border: 2px dashed var(--cor-destaque);
+  border-radius: 12px;
+  padding: 40px 20px;
+  text-align: center;
+  background: var(--cor-fundo-sutil);
+  cursor: pointer;
+  transition: all 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.dropzone:hover {
+  background: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque-hover);
+}
+
+.dropzone p {
+  margin: 0;
+  color: var(--cor-texto-principal);
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.dropzone span {
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
+}
+
+.fileInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--cor-fundo-secundario);
+  padding: 12px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.fileName {
+  flex: 1;
+  font-weight: 500;
+  color: var(--cor-texto-principal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.removeFile {
+  background: none;
+  border: none;
+  color: var(--cor-erro);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.removeFile:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.processingBox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  padding: 30px 0;
+  color: var(--cor-destaque);
+}
+
+.processingText {
+  font-weight: bold;
+  font-size: 1.1rem;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.6; }
+  50% { opacity: 1; }
+  100% { opacity: 0.6; }
+}
+
+.footer {
+  padding: 16px 24px;
+  background: var(--cor-fundo-secundario);
+  border-top: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.btnCancel {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnCancel:hover {
+  background: var(--cor-fundo-sutil);
+}
+
+.btnSubmit {
+  background: var(--cor-destaque);
+  border: none;
+  color: var(--cor-texto-inverso);
+  padding: 10px 24px;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 6px rgba(255, 107, 0, 0.25);
+}
+
+.btnSubmit:hover:not(:disabled) {
+  background: var(--cor-destaque-hover);
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.4);
+}
+
+.btnSubmit:disabled {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-secundario);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Banner de Alerta Preventivo de CNPJ */
+.alertaDivergenciaBanner {
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  border-radius: 8px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--cor-texto-principal);
+  font-size: 0.85rem;
+  margin-top: 10px;
+  animation: slideUp 0.25s ease-out;
+}
+
+.alertaDivergenciaBanner strong {
+  color: var(--cor-erro);
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.88rem;
+}
+
+.alertaDivergenciaBanner p {
+  margin: 0;
+  color: var(--cor-texto-secundario);
+  line-height: 1.4;
+}
+
+/* Modal de Confirmação de Divergência de Fornecedor */
+.modalDivergenciaOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10001;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modalDivergenciaCard {
+  background: var(--cor-fundo-cartao);
+  border: 2px solid var(--cor-erro);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.alertaHeader {
+  background: rgba(239, 68, 68, 0.15);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.alertaHeader h4 {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--cor-erro);
+  font-weight: 700;
+}
+
+.alertaCorpo {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.alertaCorpo p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--cor-texto-principal);
+  line-height: 1.4;
+}
+
+.blocoComparacao {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardEsperado, .cardDetectado {
+  padding: 10px 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 0.82rem;
+}
+
+.cardEsperado {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.cardDetectado {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.tagOrigem {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+.tagDestino {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--cor-erro);
+}
+
+.cardEsperado strong, .cardDetectado strong {
+  font-size: 0.92rem;
+  color: var(--cor-texto-principal);
+}
+
+.cardEsperado span, .cardDetectado span {
+  color: var(--cor-texto-secundario);
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+.textoPerigo {
+  background: rgba(239, 68, 68, 0.08);
+  border-left: 3px solid var(--cor-erro);
+  padding: 8px 10px;
+  font-size: 0.82rem !important;
+  color: var(--cor-texto-secundario) !important;
+}
+
+.alertaAcoes {
+  padding: 16px 20px;
+  background: var(--cor-fundo-secundario);
+  border-top: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.btnDescartarAlerta {
+  background: var(--cor-erro);
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btnDescartarAlerta:hover {
+  opacity: 0.9;
+}
+
+.btnForcarAplicacao {
+  background: rgba(255, 107, 0, 0.14);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(255, 107, 0, 0.45);
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnForcarAplicacao:hover {
+  background: rgba(255, 107, 0, 0.24);
+  color: var(--cor-destaque-hover);
+}
+
+/* Fase 2 - Modal Amplo e Grade de Conferência Rápida */
+.modalContentWide {
+  width: 1560px;
+  max-width: 98vw;
+  max-height: 92vh;
+}
+
+.bodyScrollable {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.infoInformalBanner {
+  background: rgba(59, 130, 246, 0.1);
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--cor-texto-principal);
+}
+
+.alertaDivergenciaSuaveBanner {
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  border-radius: 8px;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: var(--cor-texto-principal);
+}
+
+.revisaoScrollWrapper {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  background: var(--cor-fundo-principal);
+}
+
+.revisaoTabela {
+  width: 100%;
+  min-width: 1460px;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+.revisaoTabela thead th {
+  background: var(--cor-fundo-secundario);
+  color: var(--cor-texto-principal);
+  padding: 10px 8px;
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  white-space: nowrap;
+}
+
+.revisaoTabela tbody td {
+  padding: 8px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  vertical-align: middle;
+  color: var(--cor-texto-principal);
+}
+
+.revisaoInput,
+.revisaoSelect {
+  width: 100%;
+  padding: 6px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-secundario);
+  color: var(--cor-texto-principal);
+  font-size: 0.82rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.revisaoInput:focus,
+.revisaoSelect:focus {
+  border-color: var(--cor-destaque);
+}
+
+.badgeStatusOk {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.14);
+  color: var(--cor-sucesso);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  white-space: nowrap;
+}
+
+.badgeStatusWarn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  white-space: nowrap;
+}
+
+.badgeStatusZero {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 12px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.14);
+  color: var(--cor-erro);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  white-space: nowrap;
+}
+
+.revisaoResumoTotais {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+}
+
+.revisaoTotaisGrupo {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.revisaoTotalCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.revisaoTotalCard span {
+  font-size: 0.74rem;
+  color: var(--cor-texto-secundario);
+}
+
+.revisaoTotalCard strong {
+  font-size: 1rem;
+  color: var(--cor-texto-principal);
+}
+
+.revisaoItemFornGrid {
+  display: grid;
+  grid-template-columns: minmax(150px, 185px) minmax(215px, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.revisaoFieldLabel {
+  display: block;
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+
+.revisaoImpostosGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.revisaoImpostoRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.revisaoImpostoTag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  width: 24px;
+  flex-shrink: 0;
+}
+
+.revisaoFreteRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.revisaoDescontoRow {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.revisaoDescontoHint {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--cor-sucesso);
+  margin-top: 2px;
+}

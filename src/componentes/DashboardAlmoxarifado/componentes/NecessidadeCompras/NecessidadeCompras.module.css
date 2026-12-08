@@ -1,0 +1,2656 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1rem 0;
+  color: var(--cor-texto-principal);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.headerIcon {
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.12);
+  padding: 10px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.headerText h1 {
+  margin: 0;
+  color: var(--cor-texto-principal);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.headerText p {
+  margin: 4px 0 0 0;
+  color: var(--cor-texto-secundario);
+  font-size: 0.9rem;
+}
+
+/* ============================================================
+   MÉTRICAS DE RESUMO - COCKPIT INDUSTRIAL MODERNO (TOP 4 CARDS)
+   ============================================================ */
+.metricasGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+@media (max-width: 1024px) {
+  .metricasGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .metricasGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.metricaCard {
+  background: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+}
+
+.metricaCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--cor-destaque);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.metricaCardAtivo {
+  border-color: var(--cor-destaque) !important;
+  box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+  background: var(--cor-fundo-secundario) !important;
+}
+
+.metricaCardBarraAtiva {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+}
+
+.metricaCardTopo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.metricaIconeWrapper {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.metricaCardTag {
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.metricaCardAtivoBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.15);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  padding: 2px 6px;
+  border-radius: 5px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.metricaCorpo {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.metricaValorRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.metricaNumeroGrande {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  line-height: 1.1;
+}
+
+.metricaUnidadeLabel {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+}
+
+.metricaTituloPrincipal {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metricaSubDescricao {
+  font-size: 0.7rem;
+  color: var(--cor-texto-secundario);
+  line-height: 1.25;
+  margin: 1px 0 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.metricaRodapeStatus {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 5px;
+  border-top: 1px solid var(--cor-borda-cartao);
+  margin-top: auto;
+  font-size: 0.68rem;
+}
+
+/* ============================================================
+   AÇÃO DE REPOSIÇÃO DE ESTOQUE (BARRA SUPERIOR)
+   ============================================================ */
+.actionBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(255, 107, 0, 0.04);
+  border: 1px solid rgba(255, 107, 0, 0.2);
+  padding: 6px 12px;
+  border-radius: 8px;
+  margin-bottom: 0.45rem;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.actionBarText h3 {
+  margin: 0;
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.actionBarText p {
+  margin: 1px 0 0 0;
+  font-size: 0.7rem;
+  color: var(--cor-texto-secundario);
+}
+
+.btnCatalogoTopo {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: 1px solid var(--cor-destaque-hover);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.74rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(255, 107, 0, 0.25);
+  white-space: nowrap;
+}
+
+.btnCatalogoTopo:hover {
+  background: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+}
+
+.btnAvulsoTopo {
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.74rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnAvulsoTopo:hover {
+  background: var(--cor-fundo-sutil);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.btnGerarReq {
+  background: var(--cor-sucesso);
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.74rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.25);
+  white-space: nowrap;
+}
+
+.btnGerarReq:hover:not(:disabled) {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btnGerarReq:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ============================================================
+   SEÇÃO PRINCIPAL
+   ============================================================ */
+.section {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 0.65rem 0.85rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.tabsFiltro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  flex-wrap: wrap;
+}
+
+.filtroSetorWrapper {
+  display: flex;
+  align-items: center;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 0 6px;
+  gap: 4px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.72rem;
+}
+
+.filtroSetorSelect {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 3px 4px;
+  color: var(--cor-texto-principal);
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filtroSetorSelect option {
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+}
+
+.searchBarContainer {
+  display: flex;
+  align-items: center;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 0 6px;
+  gap: 5px;
+  width: 100%;
+  max-width: 230px;
+}
+
+.searchBarContainer input {
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 3px 0;
+  color: var(--cor-texto-principal);
+  font-size: 0.74rem;
+  width: 100%;
+}
+
+/* ============================================================
+   CHIPS DE SETOR INDUSTRIAIS (CONTADORES EM TEMPO REAL)
+   ============================================================ */
+.setoresChipsContainer {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  margin-bottom: 3px;
+  padding: 4px 8px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.setoresChipsLabel {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.setoresChipsScroll {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  flex: 1;
+}
+
+.chipSetor {
+  background: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 2px 7px;
+  border-radius: 12px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+  user-select: none;
+}
+
+.chipSetor:hover {
+  border-color: var(--cor-destaque);
+  transform: translateY(-1px);
+}
+
+.chipSetorAtivo {
+  background: var(--cor-destaque) !important;
+  color: var(--cor-texto-inverso) !important;
+  border-color: var(--cor-destaque) !important;
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.35);
+}
+
+.chipSetorBadge {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-destaque);
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 0 4px;
+  border-radius: 6px;
+}
+
+.chipSetorAtivo .chipSetorBadge {
+  background: rgba(255, 255, 255, 0.3) !important;
+  color: #ffffff !important;
+}
+
+/* ============================================================
+   ALTERNADOR DE VISUALIZAÇÃO (CARDS vs TABELA)
+   ============================================================ */
+.viewToggleBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5px;
+  margin-bottom: 3px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.viewToggleContainer {
+  display: inline-flex;
+  align-items: center;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 2px;
+  gap: 3px;
+}
+
+.viewToggleBtn {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.viewToggleBtn:hover {
+  color: var(--cor-texto-principal);
+}
+
+.viewToggleBtnActive {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso) !important;
+  box-shadow: 0 1px 4px rgba(255, 107, 0, 0.25);
+}
+
+.btnAtualizarReqs {
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+}
+
+.btnAtualizarReqs:hover {
+  background: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.origemFiltroBar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 4px 8px;
+  margin-top: 4px;
+  margin-bottom: 3px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+}
+
+/* ============================================================
+   LISTA DE CARDS DE REQUISIÇÃO (EM PROCESSO / RECEBIDOS)
+   ============================================================ */
+.cardsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 0.5rem;
+}
+
+.cardRequisicao {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  transition: all 0.2s ease;
+  overflow: hidden;
+}
+
+.cardRequisicao:hover {
+  border-color: rgba(255, 107, 0, 0.35);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.07);
+}
+
+.cardRequisicaoExpanded {
+  border-color: rgba(255, 107, 0, 0.5);
+  box-shadow: 0 3px 12px rgba(255, 107, 0, 0.08);
+}
+
+.cardHeader {
+  padding: 8px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: var(--cor-fundo-cartao);
+  transition: background-color 0.15s ease;
+}
+
+.cardHeader:hover {
+  background: var(--cor-fundo-sutil);
+}
+
+.cardHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.cardReqId {
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  font-family: monospace, sans-serif;
+  font-weight: 800;
+  font-size: 0.8rem;
+  padding: 2px 7px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  letter-spacing: 0.4px;
+}
+
+.badgeOrigemAlmox {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  white-space: nowrap;
+}
+
+.badgeOrigemCompras {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(59, 130, 246, 0.14);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+  white-space: nowrap;
+}
+
+.badgeOrigemDiretoria {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(139, 92, 246, 0.14);
+  color: #8b5cf6;
+  border: 1px solid rgba(139, 92, 246, 0.4);
+  white-space: nowrap;
+}
+
+.cardMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+}
+
+.cardMetaItem strong {
+  color: var(--cor-texto-principal);
+}
+
+.cardHeaderRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.cardTotalBadge {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  color: var(--cor-texto-principal);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cardBody {
+  padding: 0 12px 10px 12px;
+  border-top: 1px dashed var(--cor-borda-cartao);
+  background: var(--cor-fundo-cartao);
+}
+
+.cardInfoRow {
+  display: flex;
+  gap: 4px 8px;
+  padding: 4px 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 0.68rem;
+  background: var(--cor-fundo-secundario);
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda-cartao);
+  margin: 4px 0 6px 0;
+}
+
+.cardInfoItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  font-size: 0.68rem;
+  padding: 1px 6px;
+  background: var(--cor-fundo-cartao);
+  border-radius: 4px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.cardInfoLabel {
+  color: var(--cor-texto-secundario);
+  font-size: 0.66rem;
+  font-weight: 500;
+}
+
+.cardItensTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 3px;
+  font-size: 0.73rem;
+}
+
+.cardItensTable th {
+  background: var(--cor-fundo-secundario);
+  padding: 4px 6px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  text-align: left;
+}
+
+.cardItensTable td {
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+  vertical-align: middle;
+}
+
+.cardItensTable tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.cardItensTable tbody tr:hover {
+  background: var(--cor-fundo-sutil);
+}
+
+.cardFooterActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.btnCancelarCard {
+  background: rgba(239, 68, 68, 0.08);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  color: var(--cor-erro);
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.15s ease;
+}
+
+.btnCancelarCard:hover {
+  background: var(--cor-erro);
+  color: #ffffff;
+}
+
+/* ============================================================
+   TABELA DE PRODUTOS PRINCIPAL
+   ============================================================ */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  margin-top: 0.35rem;
+}
+
+.table th {
+  background: var(--cor-fundo-sutil);
+  padding: 0.28rem 0.5rem;
+  font-weight: 600;
+  font-size: 0.68rem;
+  color: var(--cor-texto-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.table td {
+  padding: 0.25rem 0.5rem;
+  border-bottom: 1px solid var(--cor-fundo-sutil);
+  vertical-align: middle;
+  transition: background-color 0.2s ease;
+  font-size: 0.74rem;
+}
+
+.table tr {
+  transition: background-color 0.15s ease;
+}
+
+.table tr:hover {
+  background: var(--cor-fundo-sutil);
+}
+
+.table tr.selected {
+  background: rgba(255, 107, 0, 0.06);
+}
+
+.checkboxCell {
+  width: 32px;
+  text-align: center;
+}
+
+.checkboxCell input {
+  cursor: pointer;
+  width: 14px;
+  height: 14px;
+}
+
+.productCode {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.7rem;
+  color: var(--cor-texto-secundario);
+  background: var(--cor-fundo-sutil-forte);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.productTitle {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+}
+
+.setorBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   MINI GAUGE / BARRA DE NÍVEL DE ESTOQUE INDUSTRIAL
+   ============================================================ */
+.gaugeContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 85px;
+}
+
+.gaugeValores {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: 0.75rem;
+}
+
+.gaugeBarTrack {
+  width: 100%;
+  max-width: 75px;
+  height: 4px;
+  background: var(--cor-fundo-secundario);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.gaugeBarProgress {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.sugeridoCell {
+  font-weight: 700;
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.08);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 0.75rem;
+}
+
+/* Badges de Situação / Status */
+.statusComprasContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.badgeEmCompra {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badgeRecebidoEstoque {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--cor-sucesso);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badgePendente {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--cor-erro);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.statusEtapaSub {
+  font-size: 0.66rem;
+  color: var(--cor-texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.btnPedirItem {
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.2s;
+}
+
+.btnPedirItem:hover {
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+  background: var(--cor-fundo-sutil-forte);
+}
+
+.btnHistoricoItem {
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 3px 8px;
+  border-radius: 5px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.2s ease;
+}
+
+.btnHistoricoItem:hover {
+  border-color: #3b82f6;
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+}
+
+/* ============================================================
+   MODAL DO CATÁLOGO - ESTILO MERCADO LIVRE (KEYBOARD-FIRST)
+   ============================================================ */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--cor-fundo-sutil-forte);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modalCatalogoMLContent {
+  background: var(--cor-fundo-cartao);
+  border-radius: 16px;
+  width: 95vw;
+  max-width: 1400px;
+  height: 90vh;
+  max-height: 940px;
+  border: 1px solid var(--cor-borda-cartao);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.modalMLHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.75rem 1rem 1.75rem;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.modalMLHeaderInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.modalMLHeaderIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modalMLTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.modalMLSubtitle {
+  margin: 3px 0 0 0;
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
+}
+
+.atalhosTecladoBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.atalhoPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+}
+
+.atalhoPill kbd {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+.btnFecharModalML {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.btnFecharModalML:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.buscaMLContainer {
+  padding: 1rem 1.75rem 0.75rem 1.75rem;
+  background: var(--cor-fundo-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buscaMLInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.buscaMLIcon {
+  position: absolute;
+  left: 16px;
+  color: var(--cor-destaque);
+  pointer-events: none;
+}
+
+.buscaMLInput {
+  width: 100%;
+  background: var(--cor-fundo-cartao);
+  border: 2px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 13px 48px 13px 48px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.buscaMLInput:focus {
+  outline: none;
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+}
+
+.btnLimparBuscaML {
+  position: absolute;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+.btnLimparBuscaML:hover {
+  color: var(--cor-texto-principal);
+}
+
+.buscaMLMetaInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--cor-texto-secundario);
+  padding: 0 4px;
+}
+
+.buscaMLContador {
+  font-weight: 600;
+  color: var(--cor-destaque);
+}
+
+.feedbackToastML {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0.5rem 1.75rem 0 1.75rem;
+  padding: 10px 16px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--cor-sucesso);
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.btnFecharToastML {
+  background: transparent;
+  border: none;
+  color: var(--cor-sucesso);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalMLScroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.75rem 5.5rem 1.75rem;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vazioAvisoML {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  background: var(--cor-fundo-sutil);
+  border: 1.5px dashed var(--cor-borda-cartao);
+  border-radius: 12px;
+  margin: 1rem 0;
+  color: var(--cor-texto-secundario);
+}
+
+.vazioAvisoML h4 {
+  margin: 12px 0 6px 0;
+  color: var(--cor-texto-principal);
+  font-size: 1.1rem;
+}
+
+.vazioAvisoML p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.listaCardsML {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardML {
+  background: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: 1fr 180px 240px;
+  align-items: center;
+  gap: 18px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+}
+
+.cardML:hover {
+  border-color: rgba(255, 107, 0, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.cardMLFocado {
+  border-color: var(--cor-destaque) !important;
+  box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+  background: var(--cor-fundo-sutil) !important;
+}
+
+.cardMLNoCarrinho {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.03);
+}
+
+.cardMLDados {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cardMLTopo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badgeCodigoML {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.12);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 107, 0, 0.25);
+  font-family: monospace;
+  white-space: nowrap;
+}
+
+.badgeNoCarrinhoPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--cor-sucesso);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.cardMLDescricao {
+  margin: 4px 0 2px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.cardMLSubinfo {
+  display: flex;
+  gap: 14px;
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cardMLSubinfoItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cardMLEstoqueBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--cor-fundo-secundario);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.cardMLEstoqueItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  gap: 8px;
+}
+
+.cardMLEstoqueLabel {
+  color: var(--cor-texto-secundario);
+}
+
+.badgeCriticoAlerta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cor-erro);
+  background: rgba(239, 68, 68, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 2px;
+}
+
+.cardMLAcoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.stepperContainer {
+  display: inline-flex;
+  align-items: center;
+  background: var(--cor-fundo-secundario);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 38px;
+}
+
+.stepperBtn {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-principal);
+  width: 32px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.stepperBtn:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-destaque);
+}
+
+.stepperInput {
+  width: 55px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.stepperInput:focus {
+  background: rgba(255, 107, 0, 0.08);
+  color: var(--cor-destaque);
+}
+
+.btnAdicionarML {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  border-radius: 8px;
+  height: 38px;
+  padding: 0 16px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.25);
+  white-space: nowrap;
+}
+
+.btnAdicionarML:hover {
+  background: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+}
+
+.btnAdicionarMaisML {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--cor-sucesso);
+  border: 1.5px solid var(--cor-sucesso);
+  border-radius: 8px;
+  height: 38px;
+  padding: 0 14px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btnAdicionarMaisML:hover {
+  background: var(--cor-sucesso);
+  color: #ffffff;
+}
+
+.gavetaCarrinhoOverlay {
+  position: absolute;
+  bottom: 64px;
+  left: 0;
+  right: 0;
+  max-height: 380px;
+  background: var(--cor-fundo-secundario);
+  border-top: 2px solid var(--cor-destaque);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.gavetaCarrinhoContent {
+  display: flex;
+  flex-direction: column;
+  max-height: 380px;
+}
+
+.gavetaCarrinhoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 1.75rem;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-cartao);
+}
+
+.btnFecharGaveta {
+  background: transparent;
+  border: none;
+  color: var(--cor-destaque);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.gavetaCarrinhoLista {
+  overflow-y: auto;
+  max-height: 280px;
+  padding: 12px 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gavetaItemRow {
+  display: grid;
+  grid-template-columns: 120px 1fr 120px 36px;
+  align-items: center;
+  gap: 12px;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.gavetaItemDesc {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gavetaItemQtd {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  text-align: right;
+}
+
+.btnRemoverGaveta {
+  background: transparent;
+  border: none;
+  color: var(--cor-erro);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.btnRemoverGaveta:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.dockRodapeML {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--cor-fundo-cartao);
+  border-top: 1.5px solid var(--cor-borda-cartao);
+  padding: 12px 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  gap: 14px;
+}
+
+.dockRodapeInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dockCartIconBadge {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dockBadgeQtd {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 10px;
+  border: 2px solid var(--cor-fundo-cartao);
+}
+
+.dockTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dockTexto strong {
+  font-size: 0.92rem;
+  color: var(--cor-texto-principal);
+}
+
+.btnToggleGaveta {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--cor-destaque);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.btnToggleGaveta:hover {
+  text-decoration: underline;
+}
+
+.dockRodapeBotoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btnCancelarML {
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btnCancelarML:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.btnConcluirPedidoML {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
+  transition: all 0.15s ease;
+}
+
+.btnConcluirPedidoML:hover {
+  background: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+}
+
+.btnConcluirPedidoML:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btnKbdHint {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.72rem;
+  font-family: monospace;
+  margin-left: 4px;
+}
+
+/* ============================================================
+   MODAL SOLICITAR PRODUTO NOVO (AVULSO) - MODERNO E EXPANDIDO
+   ============================================================ */
+.modalAvulsoOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--cor-fundo-sutil-forte);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+  padding: 1.5rem;
+}
+
+.modalAvulsoContent {
+  background: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 18px;
+  width: 100%;
+  max-width: 820px;
+  max-height: 90vh;
+  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 107, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  animation: modalEntradaSuave 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes modalEntradaSuave {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modalAvulsoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.35rem 1.75rem 1.15rem 1.75rem;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-secundario);
+}
+
+.modalAvulsoHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.modalAvulsoHeaderIcon,
+.modalAvulsoIconWrapper {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(255, 107, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modalAvulsoTitleWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.modalAvulsoTitle {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  letter-spacing: -0.2px;
+}
+
+.modalAvulsoSubtitle,
+.modalAvulsoSub {
+  margin: 3px 0 0 0;
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
+}
+
+.modalAvulsoCloseBtn {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.modalAvulsoCloseBtn:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.modalAvulsoBody,
+.modalAvulsoForm {
+  padding: 1.5rem 1.75rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  max-height: calc(90vh - 160px);
+}
+
+/* Alerta explicativo sutil / Banner */
+.avulsoInfoAlert,
+.modalAvulsoBanner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: rgba(255, 107, 0, 0.07);
+  border: 1px solid rgba(255, 107, 0, 0.25);
+  border-radius: 12px;
+  color: var(--cor-texto-principal);
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
+.avulsoInfoAlert strong {
+  color: var(--cor-destaque);
+}
+
+/* Grid de campos */
+.modalAvulsoGridTrio,
+.formGridDupla,
+.modalAvulsoGrid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.15rem;
+}
+
+@media (max-width: 650px) {
+
+  .formGridDupla,
+  .modalAvulsoGrid2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Inputs de Destaque */
+.inputDestaqueAvulso,
+.modalAvulsoInput,
+.modalAvulsoSelect {
+  width: 100%;
+  background: var(--cor-fundo-secundario);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--cor-texto-principal);
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+.inputDestaqueAvulso:focus,
+.modalAvulsoInput:focus,
+.modalAvulsoSelect:focus {
+  outline: none;
+  background: var(--cor-fundo-cartao);
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+}
+
+.inputDestaqueAvulso::placeholder {
+  color: var(--cor-texto-secundario);
+  opacity: 0.65;
+}
+
+.textareaAvulso,
+.modalAvulsoTextarea {
+  width: 100%;
+  background: var(--cor-fundo-secundario);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 11px 14px;
+  color: var(--cor-texto-principal);
+  font-size: 0.9rem;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  box-sizing: border-box;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 85px;
+  line-height: 1.45;
+}
+
+.textareaAvulso:focus,
+.modalAvulsoTextarea:focus {
+  outline: none;
+  background: var(--cor-fundo-cartao);
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+}
+
+.modalAvulsoField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modalAvulsoLabel {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.modalAvulsoStepperGroup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.modalAvulsoStepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--cor-fundo-secundario);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  overflow: hidden;
+  height: 42px;
+}
+
+.modalAvulsoStepperBtn {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-principal);
+  width: 36px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.modalAvulsoStepperBtn:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-destaque);
+}
+
+.modalAvulsoStepperInput {
+  width: 60px;
+  height: 42px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  outline: none;
+}
+
+/* Rodapé do Modal Avulso */
+.modalAvulsoFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 1.25rem 1.75rem;
+  border-top: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-secundario);
+}
+
+.btnCancelarAvulso,
+.btnModalAvulsoCancelar {
+  background: transparent;
+  border: 1.5px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btnCancelarAvulso:hover,
+.btnModalAvulsoCancelar:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+  border-color: var(--cor-texto-secundario);
+}
+
+.btnSalvarAvulso,
+.btnModalAvulsoSalvar {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btnSalvarAvulso:hover:not(:disabled),
+.btnModalAvulsoSalvar:hover:not(:disabled) {
+  background: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 107, 0, 0.45);
+}
+
+.btnSalvarAvulso:disabled,
+.btnModalAvulsoSalvar:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+
+/* ============================================================
+   MODAL DE CONFIRMAÇÃO (ESTILO OMIE - GERAR REQUISIÇÃO)
+   ============================================================ */
+.modalConfirmacaoContent {
+  background: var(--cor-fundo-cartao);
+  padding: 1.75rem 2.25rem;
+  border-radius: 16px;
+  width: 95vw;
+  max-width: 1350px;
+  height: 90vh;
+  max-height: 920px;
+  border: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  box-sizing: border-box;
+}
+
+.modalConfirmacaoContent h3 {
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--cor-texto-principal);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.modalConfirmacaoScroll {
+  overflow-y: auto;
+  flex-grow: 1;
+  padding-right: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.formGroup label {
+  font-size: 0.88rem;
+  color: var(--cor-texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.formGroup input,
+.formGroup select {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 10px 12px;
+  border-radius: 8px;
+  color: var(--cor-texto-principal);
+  font-size: 0.92rem;
+  transition: border-color 0.15s ease;
+}
+
+.formGroup input:focus,
+.formGroup select:focus {
+  outline: none;
+  border-color: var(--cor-destaque);
+}
+
+.inputInvalido {
+  border-color: var(--cor-erro) !important;
+  background-color: rgba(239, 68, 68, 0.05) !important;
+}
+
+.msgErroCampo {
+  color: var(--cor-erro);
+  font-size: 0.78rem;
+  margin-top: 3px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 500;
+}
+
+.modalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+  margin-top: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.btnCancelar {
+  background: transparent;
+  color: var(--cor-texto-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  transition: all 0.15s ease;
+}
+
+.btnCancelar:hover {
+  background: var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+}
+
+.btnSalvar {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: all 0.15s ease;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.25);
+}
+
+.btnSalvar:hover {
+  background: var(--cor-destaque-hover);
+}
+
+.btnSalvar:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* ============================================================
+   MODAL DE HISTÓRICO E AUDITORIA DA PEÇA (RASTREABILIDADE)
+   ============================================================ */
+.modalHistoricoContent {
+  background: var(--cor-fundo-cartao);
+  border-radius: 18px;
+  width: 92vw;
+  max-width: 950px;
+  max-height: 88vh;
+  border: 1.5px solid var(--cor-borda-cartao);
+  box-shadow: 0 25px 60px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 107, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  animation: modalEntradaSuave 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modalHistoricoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.75rem;
+  background: var(--cor-fundo-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.modalHistoricoIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(255, 107, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modalHistoricoTitle {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  letter-spacing: -0.2px;
+}
+
+.modalHistoricoSubtitle {
+  margin: 3px 0 0 0;
+  font-size: 0.84rem;
+  color: var(--cor-texto-secundario);
+}
+
+/* Card de Destaque da Peça no Topo */
+.historicoProdHeaderCard {
+  background: var(--cor-fundo-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding: 1.25rem 1.75rem;
+}
+
+/* Scroll da Linha do Tempo */
+.historicoTimelineScroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  min-height: 200px;
+}
+
+.vazioAvisoHistorico {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  background: var(--cor-fundo-sutil);
+  border: 1.5px dashed var(--cor-borda-cartao);
+  border-radius: 14px;
+  color: var(--cor-texto-secundario);
+  margin: 1rem 0;
+}
+
+.vazioAvisoHistorico h4 {
+  margin: 12px 0 6px 0;
+  font-size: 1.1rem;
+  color: var(--cor-texto-principal);
+}
+
+.vazioAvisoHistorico p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+
+/* Lista e Cards da Linha do Tempo */
+.timelineLista {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.timelineCard {
+  background: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.timelineCard:hover {
+  border-color: rgba(255, 107, 0, 0.4);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.timelineCardEntregue {
+  border-left: 4px solid var(--cor-sucesso) !important;
+}
+
+.timelineCardCancelado {
+  border-left: 4px solid var(--cor-erro) !important;
+  opacity: 0.75;
+}
+
+.timelineCardTopo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--cor-borda-cartao);
+}
+
+.timelineReqBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255, 107, 0, 0.1);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(255, 107, 0, 0.28);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-family: monospace, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.timelineCardCorpo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.timelineMetaGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px 18px;
+  font-size: 0.84rem;
+}
+
+.timelineMetaGrid>div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.timelineLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badgePedidoOmieTimeline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(59, 130, 246, 0.12);
+  color: #3b82f6;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-family: monospace, sans-serif;
+}
+
+.timelineObsBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* Rodapé do Modal de Histórico */
+.modalHistoricoFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 1.15rem 1.75rem;
+  background: var(--cor-fundo-secundario);
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.btnFecharHistoricoModal {
+  background: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 9px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btnFecharHistoricoModal:hover {
+  background: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+.modalAvulsoGridTrio {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 1.15rem;
+}
+
+@media (max-width: 650px) {
+  .modalAvulsoGridTrio {
+    grid-template-columns: 1fr 1fr;
+  }
+  .modalAvulsoGridTrio > div:first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ============================================================
+   EDIÇÃO INLINE DE ITENS NO CARD DO ALMOXARIFADO
+   ============================================================ */
+.cardItensEditBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  margin-bottom: 6px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+}
+
+.cardItensEditTitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+}
+
+.cardItensEditButtons {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.btnCardAddEstoque {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: rgba(255, 107, 0, 0.1);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  transition: all 0.15s ease;
+}
+
+.btnCardAddEstoque:hover {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border-color: var(--cor-destaque);
+}
+
+.btnCardAddAvulso {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  transition: all 0.15s ease;
+}
+
+.btnCardAddAvulso:hover {
+  background: var(--cor-fundo-sutil);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.qtdCardClicavel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--cor-texto-principal);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.qtdCardClicavel:hover {
+  background: var(--cor-fundo-sutil);
+  border-color: rgba(255, 107, 0, 0.35);
+  color: var(--cor-destaque);
+}
+
+.qtdCardPencilIcon {
+  opacity: 0.55;
+  color: var(--cor-texto-secundario);
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.qtdCardClicavel:hover .qtdCardPencilIcon {
+  opacity: 1;
+  color: var(--cor-destaque);
+}
+
+.inlineEditQtdBox {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-destaque);
+  border-radius: 5px;
+  padding: 2px 4px;
+  box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.15);
+}
+
+.inputInlineQtdCard {
+  width: 56px;
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-principal);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-align: center;
+  outline: none;
+  padding: 1px 2px;
+}
+
+.btnInlineQtdSave {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cor-sucesso);
+  color: var(--cor-texto-inverso);
+  border: none;
+  border-radius: 4px;
+  padding: 3px;
+  cursor: pointer;
+  transition: filter 0.15s ease;
+}
+
+.btnInlineQtdSave:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.btnInlineQtdSave:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btnInlineQtdCancel {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cor-fundo-sutil);
+  color: var(--cor-texto-secundario);
+  border: none;
+  border-radius: 4px;
+  padding: 3px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btnInlineQtdCancel:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--cor-erro);
+}
+
+.btnInlineQtdCancel:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btnCardItemEdit,
+.btnCardItemDelete {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btnCardItemEdit:hover:not(:disabled),
+.btnCardItemEditAtivo {
+  background: rgba(255, 107, 0, 0.12);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.btnCardItemDelete:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: var(--cor-erro);
+  color: var(--cor-erro);
+}
+
+.btnCardItemEdit:disabled,
+.btnCardItemDelete:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

@@ -1,0 +1,549 @@
+/* ConfiguracaoCompras.module.css */
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 16px;
+  backdrop-filter: blur(4px);
+}
+
+.modalCard {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 14px;
+  width: 100%;
+  max-width: 720px;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  color: var(--cor-texto-principal);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background-color: var(--cor-fundo-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.headerTitleGroup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.headerIconBox {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: rgba(255, 107, 0, 0.14);
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headerIconWhatsapp {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background-color: rgba(16, 185, 129, 0.15);
+  color: var(--cor-sucesso);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.headerTitleGroup h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.headerTitleGroup p {
+  margin: 2px 0 0 0;
+  font-size: 0.82rem;
+  color: var(--cor-texto-secundario);
+}
+
+.btnFecharIcon {
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnFecharIcon:hover {
+  background-color: var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+}
+
+.modalBody {
+  padding: 20px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.formBox {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.formBoxTitle {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.1fr;
+  gap: 12px;
+}
+
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.fieldGroup label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.inputPadrao,
+.selectPadrao,
+.textareaPadrao {
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 0.9rem;
+  color: var(--cor-texto-principal);
+  outline: none;
+  transition: border-color 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.inputPadrao:focus,
+.selectPadrao:focus,
+.textareaPadrao:focus {
+  border-color: var(--cor-destaque);
+}
+
+.textareaPadrao {
+  min-height: 155px;
+  resize: vertical;
+  font-family: inherit;
+  line-height: 1.45;
+}
+
+.formActionsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-principal);
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkboxLabel input {
+  accent-color: var(--cor-destaque);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.btnSalvarContato {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  border-radius: 8px;
+  padding: 9px 16px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.btnSalvarContato:hover:not(:disabled) {
+  background-color: var(--cor-destaque-hover);
+}
+
+.btnSalvarContato:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnSecundario {
+  background-color: var(--cor-fundo-secundario);
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnSecundario:hover {
+  background-color: var(--cor-fundo-sutil-forte);
+}
+
+.listaContatosSection {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sectionHeader h4 {
+  margin: 0;
+  font-size: 0.86rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--cor-texto-secundario);
+}
+
+.listaContatos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.contatoItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  transition: border-color 0.2s ease;
+}
+
+.contatoItemPadrao {
+  border-color: var(--cor-sucesso);
+  background-color: rgba(16, 185, 129, 0.06);
+}
+
+.contatoInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.contatoNomeLinha {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.contatoNome {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--cor-texto-principal);
+}
+
+.contatoCargo {
+  font-size: 0.76rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+}
+
+.badgePadrao {
+  font-size: 0.72rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: rgba(16, 185, 129, 0.18);
+  color: var(--cor-sucesso);
+  font-weight: 700;
+}
+
+.contatoNumero {
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: monospace;
+}
+
+.contatoAcoes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btnAcaoIcon {
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 6px 10px;
+  border-radius: 7px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnAcaoIcon:hover {
+  color: var(--cor-texto-principal);
+  border-color: var(--cor-destaque);
+}
+
+.btnAcaoPerigo:hover {
+  color: var(--cor-erro);
+  border-color: var(--cor-erro);
+}
+
+.emptyState {
+  padding: 24px;
+  text-align: center;
+  background-color: var(--cor-fundo-secundario);
+  border: 1px dashed var(--cor-borda-cartao);
+  border-radius: 10px;
+  color: var(--cor-texto-secundario);
+  font-size: 0.88rem;
+}
+
+.resumoCotacaoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.resumoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.resumoItem span {
+  font-size: 0.74rem;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.resumoItem strong {
+  font-size: 0.94rem;
+  color: var(--cor-texto-principal);
+}
+
+.resumoValorDestaque {
+  color: var(--cor-sucesso) !important;
+  font-size: 1.05rem !important;
+}
+
+.avisoDesmembramentoBox {
+  background-color: rgba(255, 107, 0, 0.08);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.avisoDesmembramentoHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--cor-destaque);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.avisoDesmembramentoHeader svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.avisoDesmembramentoSub {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+  line-height: 1.35;
+}
+
+.avisoDesmembramentoLista {
+  margin: 2px 0 0 0;
+  padding-left: 18px;
+  font-size: 0.76rem;
+  color: var(--cor-texto-principal);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 110px;
+  overflow-y: auto;
+}
+
+.destinatariosGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.opcaoDestinatario {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cor-borda-cartao);
+  background-color: var(--cor-fundo-secundario);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.opcaoDestinatario:hover {
+  border-color: var(--cor-destaque);
+}
+
+.opcaoDestinatarioAtiva {
+  border-color: var(--cor-sucesso);
+  background-color: rgba(16, 185, 129, 0.1);
+}
+
+.opcaoLeft {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.modalFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  background-color: var(--cor-fundo-secundario);
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.btnConfirmarWhatsapp {
+  background-color: var(--cor-sucesso);
+  color: var(--cor-texto-inverso);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.btnConfirmarWhatsapp:hover:not(:disabled) {
+  opacity: 0.92;
+}
+
+.btnConfirmarWhatsapp:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.alertaErro {
+  background-color: rgba(239, 68, 68, 0.12);
+  border: 1px solid var(--cor-erro);
+  color: var(--cor-erro);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+.alertaSucesso {
+  background-color: rgba(16, 185, 129, 0.12);
+  border: 1px solid var(--cor-sucesso);
+  color: var(--cor-sucesso);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+@media (max-width: 680px) {
+  .formGrid,
+  .resumoCotacaoGrid {
+    grid-template-columns: 1fr;
+  }
+}
+

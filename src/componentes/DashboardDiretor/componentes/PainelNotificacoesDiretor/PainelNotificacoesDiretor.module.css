@@ -1,0 +1,232 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.btnSino {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+  cursor: pointer;
+}
+
+.btnSino:hover {
+  background: var(--cor-fundo-sutil);
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: var(--cor-erro);
+  color: var(--cor-texto-inverso);
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cor-destaque);
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.toastFechar {
+  background: none;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  display: inline-flex;
+}
+
+.painel {
+  position: fixed;
+  top: 70px;
+  right: 12px;
+  z-index: 2900;
+  width: min(420px, calc(100vw - 24px));
+  max-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 12px;
+  border: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.painelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.painelCorpo {
+  padding: 10px 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.secao {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--cor-destaque);
+  margin-top: 4px;
+}
+
+.vazio {
+  padding: 18px 8px;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+  font-size: 0.85rem;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-secundario);
+}
+
+.itemTopo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.itemTitulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.itemValor {
+  font-weight: 800;
+  color: var(--cor-destaque);
+  font-size: 0.88rem;
+}
+
+.itemMeta {
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+}
+
+.itemMotivo {
+  font-size: 0.8rem;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: var(--cor-fundo-sutil);
+}
+
+.itemAcoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.btnAbrir,
+.btnNegar,
+.btnAutorizar {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btnAbrir {
+  border: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+}
+
+.btnNegar {
+  border: 1px solid var(--cor-erro);
+  background: transparent;
+  color: var(--cor-erro);
+}
+
+.btnAutorizar {
+  border: none;
+  background: var(--cor-sucesso);
+  color: var(--cor-texto-inverso);
+  margin-left: auto;
+}
+
+.painelRodape {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.btnPush {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-destaque);
+  background: transparent;
+  color: var(--cor-destaque);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pushAviso {
+  font-size: 0.74rem;
+  color: var(--cor-texto-secundario);
+}
+
+@media (max-width: 767px) {
+  .painel {
+    top: 120px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+    max-height: calc(100vh - 140px);
+  }
+}

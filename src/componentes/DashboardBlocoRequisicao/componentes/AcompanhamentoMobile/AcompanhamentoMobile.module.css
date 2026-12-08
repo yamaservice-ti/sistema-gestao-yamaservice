@@ -1,0 +1,99 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.titulo {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  margin: 0 0 8px 0;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px 20px;
+  background: var(--cor-fundo-cartao);
+  border-radius: 12px;
+  color: var(--cor-texto-secundario);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.cardPedido {
+  background: var(--cor-fundo-cartao);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  border: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding-bottom: 12px;
+}
+
+.protocolo {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--cor-texto-principal);
+}
+
+.data {
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+  margin-top: 4px;
+}
+
+.statusBadge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status_aguardando_diretoria {
+  background: rgba(217, 119, 6, 0.1);
+  color: #d97706;
+  border: 1px solid rgba(217, 119, 6, 0.2);
+}
+
+.status_pendente, .status_aguardando_separacao {
+  background: rgba(101, 163, 13, 0.1);
+  color: #65a30d;
+  border: 1px solid rgba(101, 163, 13, 0.2);
+}
+
+.status_rejeitado_diretoria {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+.infoLinha {
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
+}
+
+.infoLinha strong {
+  color: var(--cor-texto-principal);
+}
+
+.motivoRejeicao {
+  background: rgba(239, 68, 68, 0.05);
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  color: #ef4444;
+  border-left: 3px solid #ef4444;
+}

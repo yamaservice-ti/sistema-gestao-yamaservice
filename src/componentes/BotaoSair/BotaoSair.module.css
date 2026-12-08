@@ -1,0 +1,60 @@
+.btnSair {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: transparent;
+  color: var(--cor-texto-secundario);
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.btnSair.inline {
+  width: auto;
+  padding: 6px 10px;
+}
+
+.btnSair:hover {
+  background-color: rgba(239, 68, 68, 0.08);
+  color: var(--cor-erro);
+}
+
+.btnSair.collapsed {
+  justify-content: center;
+  padding: 10px;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.btnSair.executive {
+  width: auto;
+  height: 36px;
+  padding: 0 12px;
+  background-color: var(--cor-fundo-secundario, #f1f5f9);
+  border: 1px solid var(--cor-borda-cartao, #cbd5e1);
+  color: var(--cor-texto-secundario, #64748b);
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  gap: 6px;
+}
+
+.btnSair.executive:hover {
+  background-color: rgba(239, 68, 68, 0.1);
+  border-color: var(--cor-erro, #ef4444);
+  color: var(--cor-erro, #ef4444);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(239, 68, 68, 0.15);
+}
+
+.btnSair.executive:active {
+  transform: translateY(0);
+}

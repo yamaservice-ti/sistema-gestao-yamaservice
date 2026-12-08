@@ -1,0 +1,751 @@
+/* Modal de Catálogo Rápido para Pedido de Compras */
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--cor-fundo-sutil-forte);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  padding: 1.5rem;
+  box-sizing: border-box;
+  animation: fadeIn 0.18s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modalCatalogoMLContent {
+  background: var(--cor-fundo-cartao);
+  border-radius: 16px;
+  width: 95vw;
+  max-width: 1400px;
+  height: 90vh;
+  max-height: 940px;
+  border: 1px solid var(--cor-borda-cartao);
+  box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.modalMLHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.75rem 1rem 1.75rem;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.modalMLHeaderInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 280px;
+}
+
+.modalMLHeaderIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modalMLTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.modalMLSubtitle {
+  margin: 3px 0 0 0;
+  font-size: 0.85rem;
+  color: var(--cor-texto-secundario);
+}
+
+.atalhosTecladoBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.atalhoPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+}
+
+.atalhoPill kbd {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: var(--cor-destaque);
+  font-weight: 700;
+}
+
+.btnFecharModalML {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+
+.btnFecharModalML:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.buscaMLContainer {
+  padding: 1rem 1.75rem 0.75rem 1.75rem;
+  background: var(--cor-fundo-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buscaMLInputWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.buscaMLIcon {
+  position: absolute;
+  left: 16px;
+  color: var(--cor-destaque);
+  pointer-events: none;
+}
+
+.buscaMLInput {
+  width: 100%;
+  background: var(--cor-fundo-cartao);
+  border: 2px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 13px 48px 13px 48px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  box-sizing: border-box;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.buscaMLInput:focus {
+  outline: none;
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 3px rgba(255, 107, 0, 0.15);
+}
+
+.btnLimparBuscaML {
+  position: absolute;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s ease;
+}
+
+.btnLimparBuscaML:hover {
+  color: var(--cor-texto-principal);
+}
+
+.buscaMLMetaInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  color: var(--cor-texto-secundario);
+  padding: 0 4px;
+}
+
+.buscaMLContador {
+  font-weight: 600;
+  color: var(--cor-destaque);
+}
+
+.feedbackToastML {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0.5rem 1.75rem 0 1.75rem;
+  padding: 10px 16px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--cor-sucesso);
+  border-radius: 8px;
+  font-size: 0.88rem;
+}
+
+.btnFecharToastML {
+  background: transparent;
+  border: none;
+  color: var(--cor-sucesso);
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modalMLScroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 1.75rem 5.5rem 1.75rem;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.loadingAvisoML {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: var(--cor-texto-secundario);
+  gap: 12px;
+}
+
+.vazioAvisoML {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+  background: var(--cor-fundo-sutil);
+  border: 1.5px dashed var(--cor-borda-cartao);
+  border-radius: 12px;
+  margin: 1rem 0;
+  color: var(--cor-texto-secundario);
+}
+
+.vazioAvisoML h4 {
+  margin: 12px 0 6px 0;
+  color: var(--cor-texto-principal);
+  font-size: 1.1rem;
+}
+
+.vazioAvisoML p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.listaCardsML {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cardML {
+  background: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  padding: 14px 18px;
+  display: grid;
+  grid-template-columns: 1fr 180px 240px;
+  align-items: center;
+  gap: 18px;
+  transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+  position: relative;
+}
+
+.cardML:hover {
+  border-color: rgba(255, 107, 0, 0.5);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+}
+
+.cardMLFocado {
+  border-color: var(--cor-destaque) !important;
+  box-shadow: 0 0 0 2px rgba(255, 107, 0, 0.35), 0 6px 20px rgba(0, 0, 0, 0.12) !important;
+  background: var(--cor-fundo-sutil) !important;
+}
+
+.cardMLNoCarrinho {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.03);
+}
+
+.cardMLDados {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.cardMLTopo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.badgeCodigoML {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.12);
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 107, 0, 0.25);
+  font-family: monospace;
+  white-space: nowrap;
+}
+
+.setorBadge {
+  border-radius: 5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.badgeNoCarrinhoPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--cor-sucesso);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.cardMLDescricao {
+  margin: 4px 0 2px 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.cardMLSubinfo {
+  display: flex;
+  gap: 14px;
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cardMLSubinfoItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.cardMLEstoqueBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--cor-fundo-secundario);
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.cardMLEstoqueItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  gap: 8px;
+}
+
+.cardMLEstoqueLabel {
+  color: var(--cor-texto-secundario);
+}
+
+.badgeCriticoAlerta {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cor-erro);
+  background: rgba(239, 68, 68, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-top: 2px;
+}
+
+.cardMLAcoes {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.stepperContainer {
+  display: inline-flex;
+  align-items: center;
+  background: var(--cor-fundo-secundario);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  overflow: hidden;
+  height: 38px;
+}
+
+.stepperBtn {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-principal);
+  width: 32px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.stepperBtn:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-destaque);
+}
+
+.stepperInput {
+  width: 55px;
+  height: 38px;
+  border: none;
+  background: transparent;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.stepperInput:focus {
+  background: rgba(255, 107, 0, 0.08);
+  color: var(--cor-destaque);
+}
+
+.btnAdicionarML {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  border-radius: 8px;
+  height: 38px;
+  padding: 0 16px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.25);
+  white-space: nowrap;
+}
+
+.btnAdicionarML:hover {
+  background: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+}
+
+.btnAdicionarMaisML {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--cor-sucesso);
+  border: 1.5px solid var(--cor-sucesso);
+  border-radius: 8px;
+  height: 38px;
+  padding: 0 14px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: all 0.15s ease;
+  white-space: nowrap;
+}
+
+.btnAdicionarMaisML:hover {
+  background: var(--cor-sucesso);
+  color: #ffffff;
+}
+
+.gavetaCarrinhoOverlay {
+  position: absolute;
+  bottom: 64px;
+  left: 0;
+  right: 0;
+  max-height: 380px;
+  background: var(--cor-fundo-secundario);
+  border-top: 2px solid var(--cor-destaque);
+  box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.35);
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.gavetaCarrinhoContent {
+  display: flex;
+  flex-direction: column;
+  max-height: 380px;
+}
+
+.gavetaCarrinhoHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 1.75rem;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-cartao);
+}
+
+.btnFecharGaveta {
+  background: transparent;
+  border: none;
+  color: var(--cor-destaque);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.gavetaCarrinhoLista {
+  overflow-y: auto;
+  max-height: 280px;
+  padding: 12px 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gavetaItemRow {
+  display: grid;
+  grid-template-columns: 120px 1fr 120px 36px;
+  align-items: center;
+  gap: 12px;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.gavetaItemDesc {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gavetaItemQtd {
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  text-align: right;
+}
+
+.btnRemoverGaveta {
+  background: transparent;
+  border: none;
+  color: var(--cor-erro);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease;
+}
+
+.btnRemoverGaveta:hover {
+  background: rgba(239, 68, 68, 0.15);
+}
+
+.dockRodapeML {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--cor-fundo-cartao);
+  border-top: 1.5px solid var(--cor-borda-cartao);
+  padding: 12px 1.75rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+  gap: 14px;
+}
+
+.dockRodapeInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dockCartIconBadge {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dockBadgeQtd {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 10px;
+  border: 2px solid var(--cor-fundo-cartao);
+}
+
+.dockTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dockTexto strong {
+  font-size: 0.92rem;
+  color: var(--cor-texto-principal);
+}
+
+.btnToggleGaveta {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: var(--cor-destaque);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.btnToggleGaveta:hover {
+  text-decoration: underline;
+}
+
+.dockRodapeBotoes {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btnCancelarML {
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btnCancelarML:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.btnConcluirPedidoML {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
+  transition: all 0.15s ease;
+}
+
+.btnConcluirPedidoML:hover {
+  background: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+}
+
+.btnConcluirPedidoML:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btnKbdHint {
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.72rem;
+  font-family: monospace;
+  margin-left: 4px;
+}
+

@@ -1,0 +1,1509 @@
+/* Card Executivo de Deliberação Compacto */
+.cardExecutivo {
+  background: var(--cor-fundo-cartao, #ffffff);
+  border: 1px solid var(--cor-borda-cartao, #e2e8f0);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardExecutivo:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* Bordas de Alçada e Categoria */
+.bordaCotacao {
+  border-left: 4px solid #0284c7;
+}
+
+.bordaOS {
+  border-left: 4px solid #f97316;
+}
+
+.bordaUrgente {
+  border-left: 4px solid #ef4444;
+}
+
+/* Topo do Card (Metadados e Badges) */
+.cardTopBar {
+  padding: 8px 14px 6px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--cor-fundo-secundario, #f8fafc);
+}
+
+.badgesGroup {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.badgeCotacao {
+  background: rgba(2, 132, 199, 0.15);
+  color: #38bdf8;
+  border: 1px solid rgba(2, 132, 199, 0.3);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  letter-spacing: 0.2px;
+}
+
+.badgeOS {
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque, #ff6b00);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  letter-spacing: 0.2px;
+}
+
+.badgeProtocolo {
+  background: var(--cor-fundo-secundario);
+  color: var(--cor-texto-principal);
+  font-family: monospace;
+  font-size: 0.72rem;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.badgeVinculoOS {
+  background: var(--cor-fundo-secundario);
+  color: var(--cor-texto-secundario);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  border: 1px dashed var(--cor-borda-cartao);
+}
+
+.badgeUrgente {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  animation: pulseUrgent 2s infinite;
+}
+
+.dataEnvioTop {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario, #94a3b8);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Corpo Principal do Card */
+.cardMain {
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.solicitanteBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.solicitanteNome {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal, #0f172a);
+  line-height: 1.25;
+}
+
+.metaInfoRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario, #64748b);
+  flex-wrap: wrap;
+}
+
+.metaInfoItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+/* Bloco de Valor Executivo */
+.valorCardBox {
+  background: rgba(22, 163, 74, 0.1);
+  border: 1px solid rgba(22, 163, 74, 0.3);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.valorCardLabelGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.valorCardLabel {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #22c55e;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+}
+
+.valorCardSublabel {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+  white-space: normal;
+}
+
+.valorCardTotal {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #22c55e;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
+/* Ações e Decisão */
+.actionsBar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.secondaryActionsRow {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.btnExpandir {
+  flex: 1;
+  min-width: 0;
+  background: var(--cor-fundo-cartao, #ffffff);
+  border: 1px solid var(--cor-borda-cartao, #cbd5e1);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: var(--cor-texto-principal, #334155);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-height: 44px;
+}
+
+.btnExpandir:hover {
+  background: var(--cor-fundo-secundario, #f1f5f9);
+}
+
+.btnParecerPdfMini {
+  flex: 1;
+  min-width: 0;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: var(--cor-texto-principal);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  min-height: 44px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.btnParecerPdfMini:hover {
+  background: var(--cor-fundo-secundario);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.decisionButtonsRow {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+}
+
+.btnRejeitar {
+  flex: 1 1 0;
+  min-width: 0;
+  background: rgba(239, 68, 68, 0.12);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #f87171;
+  border-radius: 8px;
+  min-height: 44px;
+  height: auto;
+  padding: 8px 10px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.btnRejeitar:hover {
+  background: rgba(239, 68, 68, 0.22);
+  border-color: rgba(239, 68, 68, 0.45);
+}
+
+.btnRejeitar:active {
+  transform: scale(0.98);
+}
+
+.btnAutorizar {
+  flex: 1 1 0;
+  min-width: 0;
+  background: #15803d;
+  border: none;
+  color: #ffffff;
+  border-radius: 8px;
+  min-height: 44px;
+  height: auto;
+  padding: 8px 10px;
+  font-size: 0.84rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.25);
+  transition: all 0.15s ease;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.btnAutorizar:hover {
+  background: #166534;
+  box-shadow: 0 4px 10px rgba(21, 128, 61, 0.35);
+}
+
+.btnAutorizar:active {
+  transform: scale(0.98);
+}
+
+/* Área Expandida (Detalhes dos Itens) */
+.expandedArea {
+  border-top: 1px solid var(--cor-borda-cartao, #e2e8f0);
+  background: var(--cor-fundo-secundario, #f8fafc);
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expandedTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.protocoloInfo {
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario, #64748b);
+}
+
+.itensContadorBadge {
+  background: var(--cor-fundo-secundario);
+  color: var(--cor-texto-secundario);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.parecerCompradorBox {
+  padding: 10px 14px;
+  background-color: rgba(22, 163, 74, 0.1);
+  border-left: 4px solid #16a34a;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.parecerChefeBox {
+  padding: 10px 14px;
+  background-color: rgba(255, 107, 0, 0.08);
+  border-left: 4px solid var(--cor-destaque, #ff6b00);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.parecerBoxTitle {
+  font-size: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.parecerCompradorBox .parecerBoxTitle {
+  color: #22c55e;
+}
+
+.parecerChefeBox .parecerBoxTitle {
+  color: var(--cor-destaque, #ff6b00);
+}
+
+.parecerBoxContent {
+  font-size: 0.82rem;
+  line-height: 1.4;
+  color: var(--cor-texto-principal);
+}
+
+.semItensAviso {
+  font-size: 0.85rem;
+  color: var(--cor-texto-principal, #334155);
+  padding: 8px 0;
+}
+
+/* ==========================================================================
+   PLANILHA EXECUTIVA DE ITENS (ESTILO SPREADSHEET / EXCEL)
+   ========================================================================== */
+.planilhaWrapper {
+  width: 100%;
+  background: var(--cor-fundo-cartao, #ffffff);
+  border: 1px solid var(--cor-borda-cartao, #cbd5e1);
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+/* NO MOBILE (padrão): Tabela Desktop oculta, Planilha Mobile visível sem corte */
+.planilhaTableDesktop {
+  display: none;
+}
+
+.planilhaMobileContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.mobileItemRow {
+  padding: 10px;
+  border-bottom: 1px solid var(--cor-borda-cartao, #e2e8f0);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  transition: background-color 0.15s ease;
+}
+
+.mobileItemRow:nth-child(even) {
+  background-color: var(--cor-fundo-cartao, #ffffff);
+}
+
+.mobileItemRow:nth-child(odd) {
+  background-color: var(--cor-fundo-secundario, #f8fafc);
+}
+
+.mobileItemTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-width: 0;
+}
+
+.mobileItemDescArea {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex: 1 1 180px;
+  flex-wrap: wrap;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.mobileItemDescricao {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  line-height: 1.3;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:global([data-theme="light"]) .mobileItemDescricao {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.mobileItemSubtotal {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #22c55e;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
+  letter-spacing: -0.01em;
+  margin-left: auto;
+}
+
+.mobileItemBottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  min-width: 0;
+}
+
+.mobileItemQtdUnit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mobileQtdBadge {
+  background: var(--cor-fundo-secundario);
+  color: var(--cor-texto-principal);
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 800;
+  border: 1px solid var(--cor-borda-cartao);
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.mobileUnitText {
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+  font-size: 0.76rem;
+}
+
+.mobileItemFornArea {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.mobileFornLabel {
+  color: var(--cor-texto-secundario);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+}
+
+.mobileFornNome {
+  color: #38bdf8;
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.mobileFornMeta {
+  color: var(--cor-texto-secundario);
+  font-size: 0.72rem;
+}
+
+.mobileTotalFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 11px 14px;
+  background: var(--cor-fundo-secundario, #f1f5f9);
+  border-top: 2px solid var(--cor-borda-cartao, #cbd5e1);
+}
+
+.mobileFooterBreakdown {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+}
+
+.mobileTotalLabel {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.mobileTotalValor {
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #22c55e;
+  letter-spacing: -0.01em;
+}
+
+/* Cabeçalho da Planilha Desktop */
+.planilhaTableDesktop thead tr {
+  background: var(--cor-fundo-secundario, #f1f5f9);
+  border-bottom: 2px solid var(--cor-borda-cartao, #cbd5e1);
+}
+
+.thItem,
+.thQtd,
+.thFornecedor,
+.thUnit,
+.thImposto,
+.thTotal {
+  padding: 10px 14px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--cor-texto-secundario, #475569);
+  border-right: 1px solid var(--cor-borda-cartao, #e2e8f0);
+  white-space: nowrap;
+}
+
+.thItem {
+  text-align: left;
+  width: 34%;
+}
+
+.thQtd {
+  text-align: center;
+  width: 8%;
+}
+
+.thFornecedor {
+  text-align: left;
+  width: 25%;
+}
+
+.thUnit {
+  text-align: right;
+  width: 11%;
+}
+
+.thImposto {
+  text-align: right;
+  width: 11%;
+}
+
+.thTotal {
+  text-align: right;
+  width: 11%;
+  border-right: none;
+}
+
+/* Linhas e Células da Planilha */
+.trItem {
+  border-bottom: 1px solid var(--cor-borda-cartao, #e2e8f0);
+  transition: background-color 0.15s ease;
+}
+
+.trItem:nth-child(even) {
+  background-color: var(--cor-fundo-cartao, #ffffff);
+}
+
+.trItem:nth-child(odd) {
+  background-color: var(--cor-fundo-secundario, #f8fafc);
+}
+
+.trItem:hover {
+  background-color: var(--cor-fundo-sutil);
+}
+
+.tdItem,
+.tdQtd,
+.tdFornecedor,
+.tdUnit,
+.tdImposto,
+.tdTotal {
+  padding: 10px 14px;
+  vertical-align: middle;
+  border-right: 1px solid var(--cor-borda-cartao);
+}
+
+.tdImposto {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.tdTotal {
+  border-right: none;
+}
+
+/* Conteúdo das Células */
+.itemInfoGroup {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.itemCodigo {
+  font-family: monospace;
+  font-size: 0.72rem;
+  color: #38bdf8;
+  font-weight: 700;
+  background: rgba(2, 132, 199, 0.12);
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(2, 132, 199, 0.3);
+  flex-shrink: 0;
+}
+
+.itemDescricao {
+  font-size: 0.86rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  line-height: 1.35;
+}
+
+:global([data-theme="light"]) .itemDescricao {
+  color: #000000 !important;
+  font-weight: 800 !important;
+}
+
+.tdQtd {
+  text-align: center;
+}
+
+.itemQtdBadge {
+  background: var(--cor-fundo-secundario);
+  color: var(--cor-texto-principal);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  border: 1px solid var(--cor-borda-cartao);
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.tdFornecedor {
+  text-align: left;
+}
+
+.fornNomeBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fornNome {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #38bdf8;
+  line-height: 1.25;
+}
+
+.fornMeta {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 500;
+}
+
+.tdUnit {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.itemValorUnit {
+  font-size: 0.82rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+}
+
+.unitLabel {
+  font-size: 0.7rem;
+  color: var(--cor-texto-secundario);
+}
+
+.tdTotal {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.itemSubtotal {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #22c55e;
+}
+
+/* Rodapé da Planilha (Totais) */
+.trFooterSub {
+  background: var(--cor-fundo-cartao);
+  border-top: 1px solid var(--cor-borda-cartao);
+}
+
+.tdFooterSubValor {
+  padding: 7px 14px;
+  text-align: right;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  border-right: 1px solid var(--cor-borda-cartao);
+}
+
+.tdFooterSubValor:last-child {
+  border-right: none;
+}
+
+.impostoCellWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.impostoLinhaItem {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+.impostoVazio {
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+}
+
+.fornResumoEncargos {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.71rem;
+  color: var(--cor-texto-secundario);
+  margin-top: 2px;
+}
+
+.badgeEncargoDesc {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--cor-sucesso);
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.badgeEncargoImp,
+.badgeImpostoInline {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.12);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.badgeEncargoFrete {
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.12);
+  border: 1px solid rgba(2, 132, 199, 0.3);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.trFooter {
+  background: var(--cor-fundo-secundario);
+  border-top: 2px solid var(--cor-borda-cartao);
+}
+
+.tdFooterInfo {
+  padding: 12px 14px;
+  font-size: 0.76rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 500;
+  border-right: 1px solid var(--cor-borda-cartao);
+}
+
+.tdFooterTotalLabel {
+  padding: 12px 14px;
+  text-align: right;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  white-space: nowrap;
+  border-right: 1px solid var(--cor-borda-cartao);
+}
+
+.tdFooterTotalValor {
+  padding: 12px 14px;
+  text-align: right;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #22c55e;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@keyframes pulseUrgent {
+  0% { opacity: 1; }
+  50% { opacity: 0.6; }
+  100% { opacity: 1; }
+}
+
+/* Desktop Responsiveness (> 768px) */
+@media (min-width: 768px) {
+  .cardMain {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 18px;
+    flex-wrap: wrap;
+  }
+
+  .solicitanteBlock {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  .solicitanteNome {
+    font-size: 1.05rem;
+  }
+
+  .valorCardBox {
+    width: auto;
+    flex: 0 0 auto;
+    min-width: 140px;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+
+  .valorCardLabel {
+    color: var(--cor-texto-secundario, #64748b);
+  }
+
+  .valorCardSublabel {
+    display: none;
+  }
+
+  .valorCardTotal {
+    font-size: 1.35rem;
+  }
+
+  .actionsBar {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    width: auto;
+    margin-left: auto;
+  }
+
+  .secondaryActionsRow {
+    flex-direction: row;
+    gap: 6px;
+    width: auto;
+  }
+
+  .decisionButtonsRow {
+    flex-direction: row;
+    gap: 6px;
+    width: auto;
+  }
+
+  .btnExpandir {
+    min-height: 36px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 0.78rem;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .btnParecerPdfMini {
+    min-height: 36px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 0.78rem;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  .btnRejeitar {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 36px;
+    height: 36px;
+    padding: 0 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    gap: 5px;
+    white-space: nowrap;
+  }
+
+  .btnAutorizar {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 36px;
+    height: 36px;
+    padding: 0 16px;
+    border-radius: 8px;
+    font-size: 0.82rem;
+    gap: 6px;
+    white-space: nowrap;
+  }
+
+  /* No Desktop: Exibir tabela completa de 5 colunas e ocultar layout mobile */
+  .planilhaWrapper {
+    overflow-x: auto;
+  }
+
+  .planilhaTableDesktop {
+    display: table;
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.82rem;
+  }
+
+  .planilhaMobileContainer {
+    display: none;
+  }
+}
+
+/* Banner de Cotação Reenviada após rejeição prévia */
+.bannerRejeicaoAnterior {
+  background: rgba(255, 107, 0, 0.08);
+  border-bottom: 1px solid rgba(255, 107, 0, 0.25);
+  padding: 8px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.bannerRejeicaoTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--cor-destaque, #ff6b00);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.bannerRejeicaoTexto {
+  font-size: 0.76rem;
+  color: var(--cor-texto-principal, #334155);
+  line-height: 1.35;
+}
+
+.reqChipComprador {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.76rem;
+  color: #0284c7;
+  background: rgba(2, 132, 199, 0.1);
+  padding: 2px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(2, 132, 199, 0.25);
+}
+
+.reqChipComprador strong {
+  color: #0284c7;
+  font-weight: 700;
+}
+
+
+
+
+/* ========================================================
+   RESUMO EXECUTIVO DOS FORNECEDORES (DIRETORIA)
+======================================================== */
+.secaoResumoFornecedores {
+  margin-top: 6px;
+  margin-bottom: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.resumoFornecedoresHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.resumoFornecedoresTitulo {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.gridFornecedoresResumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 10px;
+}
+
+.cardFornResumo {
+  padding: 10px 12px;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  transition: all 0.15s ease;
+}
+
+.cardFornVencedor {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1.5px solid rgba(16, 185, 129, 0.4);
+}
+
+.cardFornConcorrente {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.fornResumoTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.fornResumoNome {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+  min-width: 0;
+}
+
+.badgeVencedorTop {
+  background: rgba(16, 185, 129, 0.18);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.badgeConcorrenteTop {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  font-size: 0.66rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 767px) {
+  .cardMain {
+    padding: 10px;
+  }
+
+  .expandedArea {
+    padding: 10px;
+  }
+
+  .cardFornResumo {
+    padding: 9px 10px;
+  }
+
+  .fornResumoNome {
+    max-width: 100%;
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+.fornResumoTotalLinha {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.fornResumoValoresBloco {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.badgeAComprarLabel {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  padding: 1px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.fornResumoGlobalSub {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 500;
+}
+
+.fornResumoGlobalSub strong {
+  color: var(--cor-texto-principal);
+  font-weight: 700;
+}
+
+.fornResumoTotalValor {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+}
+
+.cardFornVencedor .fornResumoTotalValor {
+  color: #10b981;
+}
+
+.badgeDiffTotal {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  background: var(--cor-fundo-sutil);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.fornResumoMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+}
+
+.fornVencedorBox {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fornNomeLinha {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badgeVencedorMini {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  font-size: 0.62rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 4px;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+}
+
+.outrosFornecedoresLista {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--cor-borda-cartao);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.outrosFornecedoresTitulo {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+}
+
+.concorrenteItemLinha {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.75rem;
+  background: var(--cor-fundo-sutil);
+  padding: 4px 8px;
+  border-radius: 5px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.concorrenteItemInfo {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--cor-texto-principal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.concorrenteItemNome {
+  font-weight: 600;
+}
+
+.concorrenteItemMarca,
+.concorrenteItemPrazo {
+  color: var(--cor-texto-secundario);
+  font-size: 0.7rem;
+}
+
+.concorrenteItemValores {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.concorrenteItemUnit {
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.concorrenteItemSubtotal {
+  color: var(--cor-texto-secundario);
+  font-size: 0.72rem;
+}
+
+.badgeDiffMaisCaro {
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque, #ff6b00);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+.badgeDiffMaisBarato {
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 1px 4px;
+  border-radius: 4px;
+}
+
+/* Mobile Concorrentes */
+.mobileConcorrentesContainer {
+  margin-top: 6px;
+  padding: 6px 8px;
+  background: var(--cor-fundo-cartao);
+  border: 1px dashed var(--cor-borda-cartao);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mobileConcorrentesTitulo {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+}
+
+.mobileConcorrenteLinha {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 4px 6px;
+  background: var(--cor-fundo-sutil);
+  border-radius: 4px;
+}
+
+.mobileConcorrenteForn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  font-size: 0.76rem;
+}
+
+.mobileConcorrenteNome {
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.mobileConcorrenteMarca,
+.mobileConcorrentePrazo {
+  color: var(--cor-texto-secundario);
+  font-size: 0.7rem;
+}
+
+.mobileConcorrenteValores {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+}
+
+.mobileConcorrenteUnit {
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.mobileConcorrenteSubtotal {
+  color: var(--cor-texto-secundario);
+  font-size: 0.7rem;
+}
+
+/* Badges de Conversão de Embalagem e Atendimento Parcial */
+.unitCellWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.unitEmbalagemSub {
+  font-size: 0.68rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fornEmbalagemInfo {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 600;
+}
+
+.concorrenteItemEmbalagem {
+  color: var(--cor-texto-secundario);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.badgeQtdParcial {
+  margin-top: 3px;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.12);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.badgeQtdLote {
+  margin-top: 3px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  background: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}
+
+.badgeParcialInline {
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.12);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-radius: 4px;
+  padding: 1px 5px;
+  white-space: nowrap;
+}

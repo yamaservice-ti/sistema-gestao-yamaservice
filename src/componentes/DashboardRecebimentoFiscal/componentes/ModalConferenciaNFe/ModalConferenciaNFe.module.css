@@ -1,0 +1,2183 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 0.75rem;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 14px;
+  width: 98vw;
+  max-width: 1780px;
+  height: 96vh;
+  max-height: 97vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.6);
+  overflow: hidden;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.9rem 1.5rem;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-secundario);
+}
+
+.headerLeft {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.iconWrapper {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+}
+
+.headerLeft h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.headerLeft p {
+  margin: 2px 0 0 0;
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+}
+
+.headerRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btnDanfePdf {
+  background: rgba(34, 197, 94, 0.12);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #16a34a;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btnDanfePdf:hover {
+  background: rgba(34, 197, 94, 0.22);
+  transform: translateY(-1px);
+}
+
+.btnDanfeBuscar {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-destaque);
+  color: var(--cor-destaque);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btnDanfeBuscar:hover:not(:disabled) {
+  background: rgba(255, 107, 0, 0.12);
+  transform: translateY(-1px);
+}
+
+.btnAnexarXml {
+  background: rgba(255, 107, 0, 0.12);
+  border: 1px solid var(--cor-destaque);
+  color: var(--cor-destaque);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btnAnexarXml:hover {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  transform: translateY(-1px);
+}
+
+.btnAnexarXmlCarregado {
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.4);
+  color: #16a34a;
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btnDanfeBuscar:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btnClose {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btnClose:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-erro);
+}
+
+.body {
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  flex: 1;
+}
+
+/* Cartão de Dados Gerais */
+.dadosGeraisCard {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.dadosGeraisGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.85rem;
+}
+
+.dadoItem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dadoLabel {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--cor-texto-secundario);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.dadoValor {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+}
+
+.dadoValorDestaque {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--cor-sucesso);
+}
+
+.chaveBox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+  word-break: break-all;
+}
+
+/* Seção de Abas Internas */
+/* Seção de Abas Internas */
+.tabsNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 5px 8px;
+  flex-wrap: wrap; /* TODAS AS 7 ABAS SEMPRE VISÍVEIS */
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+}
+
+.tabBtn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.80rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tabBtn:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-destaque);
+}
+
+.tabBtnActive {
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-destaque);
+  border-color: rgba(255, 107, 0, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  font-weight: 700;
+}
+
+.tabBadge {
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-size: 0.70rem;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.tabBtnActive .tabBadge {
+  background: rgba(255, 107, 0, 0.18);
+  color: var(--cor-destaque);
+}
+
+/* Tabela de Itens */
+.tabelaContainer {
+  overflow-x: auto;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  background: var(--cor-fundo-cartao);
+}
+
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.tabela th {
+  background: var(--cor-fundo-secundario);
+  padding: 7px 8px;
+  text-align: left;
+  color: var(--cor-texto-secundario);
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  letter-spacing: 0.3px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  white-space: nowrap;
+}
+
+.tabela td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  vertical-align: middle;
+}
+
+.itemBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  font-weight: 800;
+  font-size: 0.78rem;
+  font-family: monospace;
+  border: 1px solid rgba(255, 107, 0, 0.3);
+}
+
+.campoInputTabela {
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 5px;
+  padding: 3px 6px;
+  color: var(--cor-texto-principal);
+  font-size: 0.78rem;
+  height: 28px;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.campoInputTabela:focus {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 1px rgba(255, 107, 0, 0.2);
+}
+
+.selectTabela {
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 5px;
+  padding: 2px 6px;
+  color: var(--cor-texto-principal);
+  font-size: 0.76rem;
+  font-weight: 600;
+  height: 28px;
+  box-sizing: border-box;
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+  transition: border-color 0.2s;
+}
+
+.selectTabela:focus {
+  border-color: var(--cor-destaque);
+}
+
+.acoesLinhaWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.btnEditarTributosLinha {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  height: 26px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  border-radius: 5px;
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnEditarTributosLinha:hover {
+  background: rgba(255, 107, 0, 0.15);
+  color: var(--cor-destaque);
+  border-color: rgba(255, 107, 0, 0.4);
+}
+
+.itemAssociadoBadge {
+  color: var(--cor-sucesso);
+  font-weight: 600;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  padding: 2px 7px;
+  border-radius: 5px;
+  line-height: 1.3;
+}
+
+.btnAlterarItem {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  font-size: 0.72rem;
+  text-decoration: underline;
+  padding: 1px 3px;
+  transition: color 0.15s ease;
+}
+
+.btnAlterarItem:hover {
+  color: var(--cor-destaque);
+}
+
+.acoesItemWrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.btnAcaoItem {
+  padding: 3px 7px;
+  border-radius: 5px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 26px;
+  transition: all 0.2s ease;
+}
+
+.btnAssociar {
+  color: var(--cor-sucesso);
+  background: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+.btnNovo {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.btnIgnorar {
+  color: var(--cor-erro);
+  background: rgba(239, 68, 68, 0.1);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.inputAssociar {
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 5px;
+  padding: 3px 8px;
+  color: var(--cor-texto-principal);
+  font-size: 0.80rem;
+  height: 28px;
+  box-sizing: border-box;
+  min-width: 180px;
+  outline: none;
+}
+
+.inputAssociar:focus {
+  border-color: var(--cor-destaque);
+}
+
+.mappingStateActive {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background-color: var(--cor-fundo-cartao);
+  padding: 3px 6px;
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 5px;
+  width: 100%;
+  min-height: 28px;
+  box-sizing: border-box;
+}
+
+.mappingStateIgnorado {
+  border-color: rgba(239, 68, 68, 0.4) !important;
+  background-color: rgba(239, 68, 68, 0.08) !important;
+}
+
+.mappingStateIgnorado .mappingStateLabel {
+  color: var(--cor-erro) !important;
+}
+
+.mappingStateNovo {
+  border-color: rgba(56, 189, 248, 0.4) !important;
+  background-color: rgba(56, 189, 248, 0.08) !important;
+}
+
+.mappingStateNovo .mappingStateLabel {
+  color: #38bdf8 !important;
+}
+
+.mappingStateAssociado {
+  border-color: rgba(16, 185, 129, 0.4) !important;
+  background-color: rgba(16, 185, 129, 0.08) !important;
+}
+
+.mappingStateAssociado .mappingStateLabel {
+  color: var(--cor-sucesso) !important;
+}
+
+.mappingStateLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.inputWithMatchedWrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 140px;
+  width: 100%;
+}
+
+.mappingInput {
+  flex: 1;
+  min-width: 110px;
+  width: 100%;
+  padding: 2px 6px;
+  height: 24px;
+  border-radius: 4px;
+  border: 1px solid var(--cor-borda-cartao);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--cor-texto-principal);
+  background-color: var(--cor-fundo-principal);
+  outline: none;
+  box-sizing: border-box;
+}
+
+.mappingInput:focus {
+  border-color: var(--cor-destaque);
+}
+
+.matchedBadge {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--cor-sucesso);
+  font-size: 0.70rem;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  flex-shrink: 0;
+}
+
+.mappingCancelBtn {
+  color: var(--cor-texto-secundario);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 0.70rem;
+  white-space: nowrap;
+  padding: 2px 4px;
+  border-radius: 3px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  transition: all 0.15s ease;
+}
+
+.mappingCancelBtn:hover {
+  color: var(--cor-destaque);
+  background: var(--cor-fundo-sutil);
+}
+
+
+.barraAcoesTabela {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-bottom: none;
+  border-radius: 8px 8px 0 0;
+  padding: 8px 12px;
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.barraAcoesLegenda {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.selectCfop {
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: var(--cor-texto-principal);
+  font-size: 0.8rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+  width: 100%;
+  min-width: 160px;
+  max-width: 240px;
+  transition: border-color 0.2s;
+}
+
+.selectCfop:focus {
+  border-color: var(--cor-destaque);
+}
+
+.badgeLocalEstoque {
+  background: var(--cor-fundo-sutil-forte);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 5px 8px;
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.linkSefaz {
+  color: var(--cor-destaque);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.linkSefaz:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+/* Seção de Parcelas / Contas a Pagar */
+.parcelasSecao {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 0.85rem 1.15rem;
+}
+
+.parcelasHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.btnAdicionarParcela {
+  background: transparent;
+  border: 1px dashed var(--cor-destaque);
+  color: var(--cor-destaque);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.btnAdicionarParcela:hover {
+  background: rgba(255, 107, 0, 0.1);
+}
+
+.tabelaParcelas {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.tabelaParcelas th {
+  background: var(--cor-fundo-secundario);
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--cor-texto-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  white-space: nowrap;
+}
+
+.tabelaParcelas td {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  vertical-align: middle;
+}
+
+.inputTabela {
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 5px;
+  padding: 3px 6px;
+  color: var(--cor-texto-principal);
+  font-size: 0.78rem;
+  height: 28px;
+  box-sizing: border-box;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.inputTabela:focus {
+  border-color: var(--cor-destaque);
+}
+
+.btnRemoverLinha {
+  background: transparent;
+  border: none;
+  color: var(--cor-erro);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnRemoverLinha:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* Opções Finais e Rodapé */
+.opcoesFinais {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 14px;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.checkboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.80rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 1.5rem;
+  border-top: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-secundario);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footerBtns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btnSalvarRascunho {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnSalvarRascunho:hover {
+  background: var(--cor-fundo-sutil-forte);
+}
+
+.btnConcluir {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(255, 107, 0, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btnConcluir:hover {
+  background: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+}
+
+.btnConcluir:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Alerta de Divergência Físico-Fiscal */
+.alertaDivergenciaBox {
+  background: rgba(239, 68, 68, 0.06);
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  border-left: 4px solid var(--cor-erro);
+  border-radius: 10px;
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.alertaDivergenciaHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.alertaDivergenciaTitulo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--cor-erro);
+}
+
+.badgeStatusDivergenciaPendente {
+  background: rgba(245, 158, 11, 0.15);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badgeStatusDivergenciaResolvido {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--cor-sucesso);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.divergenciaObsAlmoxarife {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-principal);
+}
+
+.divergenciaResolucaoComprasBox {
+  background: rgba(59, 130, 246, 0.08);
+  border: 1px solid rgba(59, 130, 246, 0.25);
+  padding: 10px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  color: var(--cor-texto-principal);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.itensFaltantesMiniTabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  margin-top: 4px;
+  background: var(--cor-fundo-cartao);
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.itensFaltantesMiniTabela th {
+  background: var(--cor-fundo-secundario);
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 700;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.itensFaltantesMiniTabela td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+}
+
+/* Painel de Abatimento na Aba Parcelas */
+.painelAbatimentoParcelas {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-left: 4px solid var(--cor-sucesso);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.painelAbatimentoTexto {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.painelAbatimentoTitulo {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.painelAbatimentoSub {
+  font-size: 0.8rem;
+  color: var(--cor-texto-secundario);
+}
+
+.btnAplicarAbatimento {
+  background: var(--cor-sucesso);
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btnAplicarAbatimento:hover {
+  filter: brightness(1.1);
+  transform: translateY(-1px);
+}
+
+.btnDesfazerAbatimento {
+  background: transparent;
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-secundario);
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btnDesfazerAbatimento:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.badgeAbatimentoAplicado {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--cor-sucesso);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Badge Numérico Limpo da Coluna Item */
+.itemBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  background: rgba(255, 107, 0, 0.12);
+  color: var(--cor-destaque);
+  font-weight: 700;
+  font-size: 0.8rem;
+  border: 1px solid rgba(255, 107, 0, 0.25);
+}
+
+/* Botão Compacto na Coluna Ações: Tributos & Detalhes Fiscais */
+.btnEditarTributosLinha {
+  background: rgba(255, 107, 0, 0.08);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  color: var(--cor-destaque);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  height: 28px;
+  box-sizing: border-box;
+}
+
+.btnEditarTributosLinha:hover {
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.25);
+}
+
+/* Input Compacto Padronizado para Células da Tabela */
+.campoInputTabela {
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 0.8rem;
+  color: var(--cor-texto-principal);
+  outline: none;
+  transition: border-color 0.2s;
+  height: 30px;
+  box-sizing: border-box;
+}
+
+.campoInputTabela:focus {
+  border-color: var(--cor-destaque);
+}
+
+/* Botão Omie Legado */
+.btnPreencherItemOmie {
+  background: rgba(255, 107, 0, 0.08);
+  border: 1px solid rgba(255, 107, 0, 0.25);
+  color: var(--cor-destaque);
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  text-align: left;
+  line-height: 1.25;
+  transition: all 0.2s ease;
+  margin-top: 4px;
+}
+
+.btnPreencherItemOmie:hover {
+  background: rgba(255, 107, 0, 0.16);
+  border-color: var(--cor-destaque);
+  transform: translateY(-1px);
+}
+
+/* Submodal: Itens da NF-e Recebida (Estilo Oficial Omie) */
+.submodalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  animation: fadeInSubmodal 0.2s ease;
+}
+
+@keyframes fadeInSubmodal {
+  from { opacity: 0; transform: scale(0.99); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.submodal {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  width: 96vw;
+  max-width: 1720px;
+  height: auto;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+  overflow: hidden;
+}
+
+.submodalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-secundario);
+  flex-wrap: nowrap;
+  gap: 1rem;
+}
+
+.submodalHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.submodalHeaderTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+.submodalHeaderBadge {
+  background: rgba(255, 107, 0, 0.15);
+  color: var(--cor-destaque);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.submodalHeaderSubtitle {
+  margin: 2px 0 0 0;
+  font-size: 0.78rem;
+  color: var(--cor-texto-secundario);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.submodalHeaderActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+}
+
+.btnSubmodalNav {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+  font-size: 0.80rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btnSubmodalNav:hover:not(:disabled) {
+  background: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.btnSubmodalNav:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btnSubmodalSalvar {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 6px;
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btnSubmodalSalvar:hover {
+  background: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+}
+
+.btnSubmodalClose {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btnSubmodalClose:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-erro);
+}
+
+.submodalBody {
+  padding: 1rem 1.25rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  flex: 1;
+}
+
+/* Banner de Descrição do Item no Submodal */
+.submodalDescricaoBanner {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.submodalDescricaoInputWrapper {
+  flex: 1;
+  min-width: 280px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.submodalDescricaoInput {
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+  outline: none;
+  height: 30px;
+  box-sizing: border-box;
+  transition: border-color 0.2s;
+  width: 100%;
+}
+
+.submodalDescricaoInput:focus {
+  border-color: var(--cor-destaque);
+}
+
+.submodalDescricaoPills {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.submodalPill {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 10px;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  min-width: 85px;
+  text-align: right;
+}
+
+.submodalPillLabel {
+  font-size: 0.65rem;
+  color: var(--cor-texto-secundario);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.submodalPillValor {
+  font-size: 0.85rem;
+  color: var(--cor-texto-principal);
+  font-weight: 700;
+}
+
+/* Grid Principal em 3 Colunas: Operação, Associação e Tributação */
+.submodalGrid3Colunas {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (max-width: 1380px) {
+  .submodalGrid3Colunas {
+    grid-template-columns: 1fr;
+  }
+}
+
+.submodalSecao {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 0.9rem 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.submodalSecaoTitulo {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding-bottom: 6px;
+}
+
+/* Botões de Situação do Item */
+.btnSituacaoGrupo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--cor-fundo-cartao);
+  padding: 3px;
+  border-radius: 7px;
+  border: 1px solid var(--cor-borda-cartao);
+}
+
+.btnSituacaoItem {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--cor-texto-secundario);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.btnSituacaoItem:hover {
+  background: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.btnSituacaoAssociarAtivo {
+  background: rgba(34, 197, 94, 0.14);
+  border-color: rgba(34, 197, 94, 0.4);
+  color: var(--cor-sucesso);
+  font-weight: 700;
+}
+
+.btnSituacaoNovoAtivo {
+  background: rgba(59, 130, 246, 0.14);
+  border-color: rgba(59, 130, 246, 0.4);
+  color: #3b82f6;
+  font-weight: 700;
+}
+
+.btnSituacaoIgnorarAtivo {
+  background: rgba(239, 68, 68, 0.14);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: var(--cor-erro);
+  font-weight: 700;
+}
+
+/* Card Produto Associado Preview */
+.cardProdutoAssociado {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cardProdutoAssociadoInfo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cardProdutoAssociadoTextos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.cardProdutoAssociadoNome {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardProdutoAssociadoDetalhes {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Grids do Submodal */
+.gridCampos2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+.gridCampos3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+.gridCampos4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem 0.75rem;
+}
+
+/* Grid Especial para CFOP Emitente (estreito), CFOP Entrada e Local */
+.gridFiscalLocal {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1.15fr) minmax(0, 1.15fr);
+  gap: 0.5rem 0.75rem;
+}
+
+@media (max-width: 1200px) {
+  .gridFiscalLocal {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Bloco Destacado de Conferência de Quantidades */
+.boxConferenciaQtd {
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 7px;
+  padding: 0.65rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.boxConferenciaQtdHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.tagOkQtd {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cor-sucesso);
+  background: rgba(34, 197, 94, 0.12);
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tagDivergenciaQtd {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cor-erro);
+  background: rgba(239, 68, 68, 0.12);
+  padding: 2px 8px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* Display de Total do Item Alinhado com Inputs */
+.campoDisplayTotal {
+  height: 28px;
+  box-sizing: border-box;
+  background: rgba(255, 107, 0, 0.1);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-radius: 5px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+}
+
+.campoGrupo {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.campoLabel {
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.campoInput {
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 5px;
+  padding: 4px 8px;
+  font-size: 0.80rem;
+  height: 28px;
+  box-sizing: border-box;
+  color: var(--cor-texto-principal);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+}
+
+.campoInput:focus {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 1px rgba(255, 107, 0, 0.2);
+}
+
+select.campoInput {
+  cursor: pointer;
+}
+
+select.campoInput option {
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+}
+
+.campoInputDisabled {
+  background: var(--cor-fundo-sutil);
+  opacity: 0.75;
+  cursor: not-allowed;
+}
+
+.campoInputDestaque {
+  border-color: var(--cor-destaque);
+  font-weight: 700;
+  color: var(--cor-destaque);
+}
+
+.submodalCheckboxRow {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.55rem 0.85rem;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+}
+
+.submodalCheckboxLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 0.80rem;
+  font-weight: 600;
+  color: var(--cor-texto-principal);
+}
+
+.submodalCheckboxLabel input[type="checkbox"] {
+  accent-color: var(--cor-destaque);
+  cursor: pointer;
+}
+
+.submodalFooter {
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-secundario);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.submodalTotais {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  font-size: 0.82rem;
+  color: var(--cor-texto-secundario);
+}
+
+.submodalTotalPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  font-size: 0.80rem;
+}
+
+.submodalTotalPill strong {
+  color: var(--cor-texto-principal);
+}
+
+.submodalNavCenter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Seções das Novas Abas Omie */
+.secaoAba {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 0.85rem 1.15rem;
+}
+
+.secaoBloco {
+  background: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.secaoBlocoTitulo {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--cor-destaque);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  padding-bottom: 5px;
+}
+
+/* Sub-abas tributárias do Item */
+.subtabsBar {
+  display: flex;
+  gap: 4px;
+  border: 1px solid var(--cor-borda-cartao);
+  background: var(--cor-fundo-principal);
+  border-radius: 6px;
+  padding: 4px;
+  flex-wrap: wrap; /* TODAS AS 8 SUB-ABAS VISÍVEIS */
+}
+
+.subtabBtn {
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.subtabBtn:hover {
+  background: var(--cor-fundo-sutil);
+  color: var(--cor-texto-principal);
+}
+
+.subtabBtnActive {
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-destaque);
+  border-color: rgba(255, 107, 0, 0.4);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  font-weight: 700;
+}
+
+/* Card Destaque Totais */
+.cardTotalDestaque {
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.12), rgba(255, 107, 0, 0.04));
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cardTotalDestaqueLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.cardTotalDestaqueValor {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+}
+
+/* Tabela de Departamentos Rateio */
+.tabelaDepartamentos {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.78rem;
+}
+
+.tabelaDepartamentos th {
+  background: var(--cor-fundo-secundario);
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: var(--cor-texto-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  white-space: nowrap;
+}
+
+.tabelaDepartamentos td {
+  padding: 4px 10px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  vertical-align: middle;
+}
+
+.gridCampos4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.65rem 0.85rem;
+}
+
+.campoTextarea {
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 5px;
+  padding: 6px 10px;
+  font-size: 0.80rem;
+  color: var(--cor-texto-principal);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 55px;
+  font-family: inherit;
+}
+
+.campoTextarea:focus {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 1px rgba(255, 107, 0, 0.2);
+}
+
+/* Grids e Campos Especializados para a Aba Totais */
+.gridTotais5 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.gridTotais4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.gridTotais3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.75rem 1rem;
+}
+
+.campoGrupoTotais {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campoLabelTotais {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.inputMoedaWrapper {
+  display: flex;
+  align-items: center;
+  background: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  height: 32px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  overflow: hidden;
+}
+
+.inputMoedaWrapper:focus-within {
+  border-color: var(--cor-destaque);
+  box-shadow: 0 0 0 1px rgba(255, 107, 0, 0.25);
+}
+
+.moedaPrefixo {
+  padding: 0 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  background: var(--cor-fundo-sutil-forte);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--cor-borda-cartao);
+  user-select: none;
+}
+
+.inputTotais {
+  border: none;
+  background: transparent;
+  padding: 4px 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+  width: 100%;
+  text-align: right;
+  outline: none;
+}
+
+.inputDestaqueProdutos {
+  color: var(--cor-destaque);
+}
+
+.cardTotalDestaque {
+  background: linear-gradient(135deg, rgba(255, 107, 0, 0.10) 0%, rgba(255, 107, 0, 0.03) 100%);
+  border: 1px solid rgba(255, 107, 0, 0.4);
+  border-radius: 8px;
+  padding: 0.85rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.5rem;
+}
+
+.cardTotalDestaqueTitulo {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--cor-destaque);
+  letter-spacing: 0.2px;
+}
+
+.cardTotalDestaqueSub {
+  font-size: 0.75rem;
+  color: var(--cor-texto-secundario);
+  margin-top: 2px;
+}
+
+/* Autocomplete Filtrável de Projeto / Obra Omie */
+.containerBuscaProjeto {
+  position: relative;
+  width: 100%;
+}
+
+.dropdownProjetosLista {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  z-index: 1000;
+}
+
+.itemDropdownProjeto {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.78rem;
+  transition: background 0.15s ease;
+  border-bottom: 1px solid var(--cor-fundo-sutil);
+}
+
+.itemDropdownProjeto:last-child {
+  border-bottom: none;
+}
+
+.itemDropdownProjeto:hover {
+  background: var(--cor-fundo-sutil-forte);
+}
+
+.codigoProjetoBadge {
+  font-size: 0.68rem;
+  background: rgba(255, 107, 0, 0.14);
+  color: var(--cor-destaque);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.nomeProjetoTexto {
+  color: var(--cor-texto-principal);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+
+.dropdownVazio {
+  padding: 10px 12px;
+  font-size: 0.75rem;
+  color: var(--cor-texto-secundario);
+  text-align: center;
+  font-style: italic;
+}
+
+.btnLimparProjeto {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: color 0.15s, background 0.15s;
+}
+
+.btnLimparProjeto:hover {
+  color: var(--cor-texto-principal);
+  background: var(--cor-fundo-sutil);
+}
+
+/* Botões da Seção de Rateio por Departamento */
+.btnAdicionarRateio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: 1px solid var(--cor-destaque);
+  border-radius: 6px;
+  padding: 0 14px;
+  height: 28px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnAdicionarRateio:hover:not(:disabled) {
+  background: var(--cor-destaque-hover);
+  border-color: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(255, 107, 0, 0.35);
+}
+
+.btnAdicionarRateio:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btnDividirRateio {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 6px;
+  padding: 0 12px;
+  height: 28px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.btnDividirRateio:hover:not(:disabled) {
+  background: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.btnAjustarSaldoAlerta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btnAjustarSaldoAlerta:hover {
+  background: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+}
+
+.btnDividirAlerta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--cor-fundo-cartao);
+  color: var(--cor-texto-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 5px;
+  padding: 5px 10px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.btnDividirAlerta:hover {
+  background: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+  transform: translateY(-1px);
+}

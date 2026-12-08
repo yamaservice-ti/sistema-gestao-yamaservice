@@ -1,0 +1,605 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.98); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modalContainer {
+  background-color: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 20px;
+  width: 95%;
+  max-width: 950px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Header */
+.modalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  background-color: var(--cor-fundo-secundario);
+}
+
+.modalTitle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  margin: 0;
+}
+
+.badgeDia {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 12px;
+}
+
+.btnFechar {
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btnFechar:hover {
+  background-color: var(--cor-fundo-sutil-forte);
+  color: var(--cor-destaque);
+}
+
+/* Corpo com Rolagem Suave */
+.modalBody {
+  padding: 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Seção de Formulário */
+.secaoCard {
+  background-color: var(--cor-fundo-principal);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.checkboxOptionRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background-color: var(--cor-fundo-secundario);
+  border: 1.5px solid var(--cor-borda-cartao);
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.2s ease;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--cor-texto-principal);
+}
+
+.checkboxOptionRow:hover {
+  border-color: var(--cor-destaque);
+  background-color: var(--cor-fundo-sutil-forte);
+}
+
+.checkboxOptionRow.checked {
+  background-color: rgba(16, 185, 129, 0.1);
+  border-color: rgba(16, 185, 129, 0.4);
+  color: var(--cor-sucesso);
+}
+
+.customCheckboxInput {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--cor-destaque);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.avisoMaoDeObraPura {
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: var(--cor-sucesso);
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.secaoTitulo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--cor-texto-principal);
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.displayHorasModal {
+  background: rgba(16, 185, 129, 0.15);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: var(--cor-sucesso);
+  font-size: 0.9rem;
+  font-weight: 800;
+  padding: 4px 12px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gridHorarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.periodoCardMini {
+  background-color: var(--cor-fundo-secundario);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.periodoCardMiniHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.inputsRowHoras {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.campoHoraMini {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.campoHoraMini label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--cor-texto-secundario);
+  text-transform: uppercase;
+}
+
+.inputField {
+  background-color: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+  color: var(--cor-texto-principal);
+  font-weight: 600;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.inputField:focus {
+  border-color: var(--cor-destaque);
+}
+
+.textareaField {
+  background-color: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-borda-cartao);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.9rem;
+  color: var(--cor-texto-principal);
+  font-weight: 500;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 70px;
+  font-family: inherit;
+}
+
+.textareaField:focus {
+  border-color: var(--cor-destaque);
+}
+
+/* Tabelas Rápidas */
+.tabelaMini {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.tabelaMini th {
+  text-align: left;
+  padding: 8px 10px;
+  color: var(--cor-texto-secundario);
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tabelaMini td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+}
+
+.btnAdicionarMini {
+  background: rgba(255, 107, 0, 0.12);
+  border: 1px solid rgba(255, 107, 0, 0.3);
+  color: var(--cor-destaque);
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.78rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.btnAdicionarMini:hover {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+}
+
+.btnRemoverMini {
+  background: transparent;
+  border: none;
+  color: var(--cor-erro, #ef4444);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btnRemoverMini:hover {
+  background-color: rgba(239, 68, 68, 0.15);
+}
+
+/* Dropdown Flutuante de Peças */
+.dropdownPecasFlutuante {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--cor-fundo-cartao);
+  border: 1.5px solid var(--cor-destaque);
+  border-radius: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 10000;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+  margin-top: 4px;
+}
+
+.dropdownItemPeca {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--cor-borda-cartao);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdownItemPeca:hover {
+  background-color: rgba(255, 107, 0, 0.12);
+}
+
+.dropdownItemCodigo {
+  font-weight: 800;
+  color: var(--cor-destaque);
+  font-size: 0.78rem;
+}
+
+.dropdownItemDesc {
+  color: var(--cor-texto-principal);
+  font-size: 0.85rem;
+}
+
+/* Footer */
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--cor-borda-cartao);
+  background-color: var(--cor-fundo-secundario);
+}
+
+.btnCancelar {
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btnCancelar:hover {
+  background-color: var(--cor-fundo-sutil-forte);
+}
+
+.btnSalvarModal {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  border: none;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 0.92rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.3);
+  transition: all 0.2s;
+}
+
+.btnSalvarModal:hover {
+  background-color: var(--cor-destaque-hover);
+  transform: translateY(-1px);
+}
+
+/* ==========================================
+   SELETOR DE TURNO E HORÁRIOS INTELIGENTES
+   ========================================== */
+.tipoTurnoSelector {
+  display: inline-flex;
+  background-color: var(--cor-fundo-cartao);
+  border: 1px solid var(--cor-borda-cartao);
+  border-radius: 8px;
+  padding: 3px;
+  gap: 3px;
+  width: 100%;
+}
+
+.btnTipoTurno {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--cor-texto-secundario);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.btnTipoTurno:hover {
+  background-color: var(--cor-fundo-sutil-forte);
+  color: var(--cor-texto-principal);
+}
+
+.btnTipoTurnoActive {
+  background-color: var(--cor-destaque);
+  color: var(--cor-texto-inverso);
+  box-shadow: 0 2px 6px rgba(255, 107, 0, 0.3);
+}
+
+.btnTipoTurnoActive:hover {
+  background-color: var(--cor-destaque-hover);
+  color: var(--cor-texto-inverso);
+}
+
+/* ========================================================= */
+/* DROPDOWN DE BUSCA INTERATIVA DE PEÇAS NO MODAL           */
+/* ========================================================= */
+.buscaPecaWrapper {
+  position: relative;
+  width: 100%;
+  z-index: 1000;
+}
+
+.dropdownPecasLista {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 440px;
+  width: 100%;
+  max-width: 650px;
+  background-color: var(--cor-fundo-cartao);
+  border: 2px solid var(--cor-destaque);
+  border-radius: 10px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  max-height: 260px;
+  overflow-y: auto;
+  z-index: 999999;
+  list-style: none;
+  padding: 6px;
+  margin: 0;
+}
+
+[data-theme="light"] .dropdownPecasLista {
+  background-color: #ffffff;
+  border-color: var(--cor-destaque);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="dark"] .dropdownPecasLista {
+  background-color: #1e2225;
+  border-color: var(--cor-destaque);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.itemPecaOpcao {
+  padding: 8px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.15s ease;
+  border-bottom: 1px solid var(--cor-fundo-sutil);
+}
+
+.itemPecaOpcao:last-child {
+  border-bottom: none;
+}
+
+.itemPecaOpcao:hover {
+  background-color: var(--cor-fundo-sutil-forte);
+}
+
+.pecaInfoText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  text-align: left;
+}
+
+.pecaDescricaoText {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cor-texto-principal);
+}
+
+.pecaCodigoText {
+  font-size: 0.72rem;
+  color: var(--cor-texto-secundario);
+}
+
+.pecaPrecoBadge {
+  font-weight: 800;
+  font-size: 0.8rem;
+  color: var(--cor-destaque);
+  background: rgba(255, 107, 0, 0.12);
+  padding: 3px 6px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* ========================================================= */
+/* BOTÃO DE TRANSCRIÇÃO DE VOZ (MICROFONE)                   */
+/* ========================================================= */
+.btnVozDescricao {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: var(--cor-fundo-sutil);
+  border: 1px solid var(--cor-borda-cartao);
+  color: var(--cor-texto-principal);
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.btnVozDescricao:hover {
+  background-color: var(--cor-fundo-sutil-forte);
+  border-color: var(--cor-destaque);
+  color: var(--cor-destaque);
+}
+
+.btnVozDescricaoGravando {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  background-color: rgba(239, 68, 68, 0.15);
+  border: 1px solid var(--cor-erro, #ef4444);
+  color: var(--cor-erro, #ef4444);
+  animation: pulsoGravacaoModal 1.5s infinite;
+  user-select: none;
+}
+
+@keyframes pulsoGravacaoModal {
+  0% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(239, 68, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0);
+  }
+}
+
+.pontoGravando {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--cor-erro, #ef4444);
+  animation: piscarPontoModal 1s infinite;
+}
+
+@keyframes piscarPontoModal {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+
+

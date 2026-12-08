@@ -1,0 +1,27 @@
+.dashboardContainer {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--cor-fundo-principal);
+    width: 100%;
+}
+
+.conteudoArea {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow: hidden;
+    min-width: 0;
+}
+
+.filtroTopoWrapper {
+    padding: 12px 20px 0 20px;
+    background-color: var(--cor-fundo-principal);
+    z-index: 10;
+}
+
+.mainContent {
+    flex: 1;
+    padding: 12px 20px 110px 20px;
+    overflow-y: auto;
+}
